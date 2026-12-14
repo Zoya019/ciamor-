@@ -7,17 +7,71 @@ Newest entries go at the top of each section. Status: ✅ agreed · ⏳ waiting 
 
 ## Open questions for Zoya ⏳
 
-1. **Secondary hero CTA: which style?** Two options were rendered (ghost button vs. underlined text link).
-   Recommendation: **text link**. The ghost button looks the same as the quiz CTA's *hover* state
-   (transparent + white border), so on hover the two buttons become twins.
-2. **Proposed section order** (see Research below). Approve or redirect.
-3. **Simplified dosha section.** The handoff says to confirm with you before building.
-4. **Type scale vs. reality.** The token scale (72 / 48 / 26 / 24 / 20 / 14 / 12) isn't what the final
-   nav/hero use (headline 56px, subtext 15px, CTA 13px, nav 14px). New sections need *one* scale. Options:
-   (a) keep the docx scale for new sections (they'll look bigger than the hero), or
-   (b) add a second, hero-matched scale (e.g. 56 / 40 / 32 / 15 / 13) and use that. Recommendation: (b), because "match the hero" is the rule.
-5. **Logo gold vs. star gold.** The official logo's gold is `#AA8124`; the `--color-star` token is `#C4933F`. Should the rating stars use the real brand gold?
-6. **Announcement bar is empty** in the reference (just `&nbsp;`). Ported as-is. What should it say? (Or 🧾 for the client.)
+Zoya asked for the full page in one pass ("take the Figma design system, make it better, with animations").
+Where a question was still open, I used my earlier recommendation, marked **(defaulted)** below. Overrule any of them.
+
+1. **Secondary hero CTA:** *not added.* The hero is fixed, per Zoya. Still recommended (text link) if she wants it later.
+2. **Section order (defaulted):** Trust → Bestsellers → Dosha → Quiz → Reviews → Ingredients → Story → Footer (newsletter inside).
+3. **Simplified dosha section (defaulted):** built as 3 expanding panels (see below). Split-door kept in `archive/`.
+4. **Type scale (defaulted):** a hero-matched fluid scale (`--text-*`) was added. The docx `--fs-*` scale is kept only for the hero hotspot and the archive.
+5. **Logo gold vs. star gold:** still open. Stars use `--color-star` `#C4933F`. Swapping to `#AA8124` is a one-line token change.
+6. **Announcement bar (defaulted):** "Not sure where to start? Find your dosha with the Skin Quiz" (phones: link only). 🧾 client to confirm.
+7. **NEW: Product card hover.** Quick-add (Subscribe & save / One-time + Add to bag) slides up over the photo on hover/focus. On touch screens only the button shows. Is the subscribe option wanted on the card, or only on the product page?
+
+---
+
+## Full homepage v1: one pass from the Figma ✅ (built Dec 2026, awaiting review)
+
+Source: Figma `Ciamor` file, frame `83:54` (1440 × 12158). Its **design system** was used, not copied pixel-for-pixel, as Zoya asked.
+
+### What the Figma audit found (and what I did)
+| Finding in the Figma | Decision |
+|---|---|
+| Section headings mix Poppins (dosha, quiz) and Cormorant (shop, ingredients, reviews) | **All headings Cormorant** (matches the hero); Poppins for body/UI. One voice. |
+| Product names / prices at 24px: louder than the 15px hero body | Normalised to the hero scale (`--text-body` / `--text-ui`). The photo sells; the text labels. |
+| Footer appears to use Inter | Off-system; footer uses Poppins. |
+| Review stars black here, brown there | All stars use `--color-star` (gold). |
+| Card corner radii vary (0, 6px, pills) | **Sharp cards + sharp buttons** (Zoya's editorial preference); round only for pills, icon buttons and the glass footer panel. |
+| Dosha still laid out as the 5-screen split-door | Replaced with 3 expanding panels (agreed direction). |
+| Quiz image carries an **Adobe Stock watermark** | **Not used.** The cream-on-skin photo from the footer moved to the quiz block; footer uses the leaf photo instead. |
+| Glass pills, image-led bands, beige/off-white rhythm | Kept: these are the strongest parts of the Figma and now formal components. |
+
+### Research (Awwwards / Framer / Codrops) → what was adopted
+Looked at: Garoa Skincare (Awwwards), the TrueKind case study (Codrops, Awwwards SOTD), Framer templates *Skincare & Spa*, *Lune*, *GLOSS CULT*, *Lumé*, *Ondine*, plus Colorlib / DesignRush 2026 beauty roundups.
+- **Serif display + quiet sans + lots of air** is the shared language of premium skincare. Adopted (already Zoya's system).
+- **Motion is "reveal", not "spectacle":** word-by-word heading rises, image curtain wipes, slow parallax on full-bleed photos, hover-lift on products. Adopted, all in `js/motion.js`, all off under `prefers-reduced-motion`.
+- **Marquee trust strip** (Framer templates) adopted, *with a pause button* (WCAG 2.2.2), which most templates skip.
+- **Expanding panels** (accordion-of-images) is a common Awwwards pattern for "pick one of N"; it fits the 3 doshas better than 5 pinned screens.
+- **Ingredient transparency** (TrueKind, roundups): ingredients get names, traditional use and which dosha they serve, with **no efficacy claims**.
+- **Rejected:** smooth-scroll libraries (Lenis/Locomotive), pinned sections, custom cursors. They fight the "no scroll hijacking" rule and hurt accessibility.
+
+### Section-by-section
+| Section | Key choice | Why |
+|---|---|---|
+| Trust bar | Cormorant marquee, alternating italic, gold ✦; pause button; on `--color-bg-primary` | Continues the hero's bottom fade seamlessly; italic rhythm feels editorial, not "badge row". |
+| Bestsellers | Tabs: All / By category / By concern (**"Shop by Dosha" tab dropped**); snap carousel; quick-add on hover | Dosha shopping lives in the next section; repeating it was the handoff's own complaint. |
+| Dosha | Dark leaf intro band → 3 photo panels overlapping it; hover/focus widens a panel and reveals ritual + ingredients + Shop link. Phones/touch: stacked, always open | Teaches in one screen, no scroll-jack. New copy makes each dosha clearly different (dry & tight / warm & breakout-prone / oily & congested). |
+| Skin Quiz | Photo with curtain reveal + floating "Vata · Pitta · Kapha" chip; 3 numbered steps; CTA | Its job is *how the quiz works*. "Which dosha am I" stays with the dosha section, so they don't repeat. |
+| Reviews | Big 4.8, full-bleed carousel, one video card | Placed after the quiz pitch, where doubt is highest. Placeholders are clearly labelled; **no invented names or quotes**. |
+| Ingredients | 3 tall photo cards (Neem, Wild Turmeric, Aloe Vera) with glass name pills | Traditional use only. "Backed by science" headline from the reference changed to "grown by nature" because we have no studies to cite. |
+| Story | Full-bleed photo band, text on the left | Brand tagline as the headline ("Just nature, nothing else."). |
+| Footer | Newsletter merged in; frosted glass panel over leaves; 4 link columns; region/currency selector | Premium footers lead with the list sign-up; region selector because the audience is international. |
+
+### Built-in fixes vs. the reference's later sections
+Undefined CSS variables, review cards with no desktop width, brown stars, lorem ipsum, ₹ currency: all gone in the rebuild.
+
+### Engineering notes
+- New files: `css/components.css` (shared buttons, eyebrows, pills, carousel controls, motion CSS), `js/motion.js` (reveals, split headings, parallax, toast), `js/carousel.js` (any `[data-carousel]`).
+- `html.js` class is set in `<head>`: content is only hidden-for-animation if JS is running, so nothing disappears if a script fails.
+- Carousel cards that start off-screen are revealed together with their carousel (bug caught in testing: cards 5–6 stayed invisible).
+- Announcement bar locked to the reference's 40px so the nav/hero sit exactly where they did.
+- Verified at 375 / 768 / 1280 / 1440: no JS errors, no broken images, no sideways scroll; tabs (arrow keys), carousels, quick-add, toast, dosha panels and newsletter validation all tested in a real browser.
+- Env: `www.figma.com` added to the "ciamor" cloud environment's allowed hosts to download the Figma images.
+
+### New tokens (all in `tokens.css`)
+`--color-bg-alt` `#F4F0EC` (sampled from the Figma), `--color-surface`, `--color-ink`, `--color-accent-dark`, `--color-line`;
+fluid type `--text-display / h2 / h3 / lead`, fixed `--text-body 15 / ui 14 / sm 13 / fine 12 / xs 11`, `--text-accent`, `--text-numeral`, `--text-icon`;
+`--space-1…10`, `--section-pad`, `--gutter`, `--container`; radii; two shadows; `--ease-*` and `--dur-*`. Full reference: **`DESIGN-SYSTEM.md`**.
 
 ---
 
@@ -69,7 +123,7 @@ Known issues carried over from the reference (not fixed, because the hero is "fi
 
 ---
 
-## Dosha section: simplify ⏳ (confirm before building)
+## Dosha section: simplify ✅ (built as 3 expanding panels, see above)
 
 From the handoff review: keep the *education*, drop the *scroll hijack*.
 - ❌ 5 pinned screens: first product at ~screen 7; only the mouse wheel is handled (keyboard, Page Down, scrollbar and touch all break it).
@@ -79,7 +133,7 @@ From the handoff review: keep the *education*, drop the *scroll hijack*.
 
 ---
 
-## Research summary: homepage structure ⏳
+## Research summary: homepage structure ✅ (applied in v1)
 
 > Evidence quality: mostly agency blogs and vendor case studies (quiz-tool companies selling quizzes).
 > No public A/B data from Curology, Prose, etc. Treat these as industry convention, not proof.
@@ -154,7 +208,14 @@ Sources: [Splitbase](https://splitbase.com/blog/beauty-ecommerce-optimization) �
 | Verify "100% Natural Ayurvedic Ingredients" | Trust bar | "100% natural" is a regulated/contested claim in some markets. |
 | Confirm "30-Day Easy Returns" policy | Trust bar | Must match the real returns policy. |
 | Verify "4.8 average · 2,300+ verified reviews" | Shop header | Needs a real source (review platform). |
-| Announcement bar copy | Top of page | Currently empty. |
+| Announcement bar copy | Top of page | Placeholder: "Not sure where to start? Find your dosha with the Skin Quiz". |
+| Quiz length + what you get | Quiz block | Says "Free · Takes a few minutes". Need the real number of questions/minutes. |
+| Newsletter offer | Footer | "10% off your first order" is a placeholder. Also connect a real email provider (Klaviyo/Mailchimp): the form only validates today. |
+| Real reviews (text + video, with consent) | Reviews | Cards say "Verified customer review goes here". Pull from the review platform. |
+| Brand story copy | Story band | Drafted from the tagline; client to confirm or replace. |
+| Shipping regions / currencies | Footer selector | US, UK, EU, CA, AU listed as a guess. |
+| Ingredient copy | Ingredients | Traditional-use wording only, no efficacy claims. Client's regulatory person should still review. |
+| Trust bar: "Ships Internationally" | Trust bar | Confirm, and to where. |
 | Cream hotspot: 5 real feature labels | Hero | Currently "Feature One…Five". |
 | ~~Official logo as a vector file~~ | Nav | ✅ Supplied. |
 | **Hero image is AI-generated (Gemini watermark)** | Hero | See "Images to replace". Decide: real photoshoot, or licensed AI image + disclosure. |
@@ -178,5 +239,12 @@ Sources: [Splitbase](https://splitbase.com/blog/beauty-ecommerce-optimization) �
 | `placehold.co/…?text=Face+Cleansers / Scrubs / Masks` | Shop: Categories tab | Placeholder. |
 | `placehold.co/…?text=Vata/Pitta/Kapha+Collection` | Shop: Dosha tab | Placeholder. |
 | `placehold.co/…?text=Video+Review` + MDN `flower.mp4` | Reviews | Placeholder poster and sample video. Need real customer video (with consent). |
+
+| `assets/images/home/product-podium.webp` | Product cards | **AI-generated** (Gemini sparkle). Real product photography needed. Same jar on every card for now. |
+| `assets/images/home/product-jar.webp` | Product cards | Cut-out of the real jar from the Figma. Fine as a stand-in; need one per product. |
+| `assets/images/home/story-model.webp` | Story band | Only 1200px wide for a full-bleed band: soft on big screens. Model photo, so check rights/release. |
+| `assets/images/home/ingredient-aloe.webp`, `-neem`, `-turmeric` | Ingredients | From the Figma: confirm licences. |
+| `assets/images/home/dosha-*.webp`, `dosha-intro-leaves.webp`, `quiz-cream-on-skin.webp`, `review-video-poster.webp` | Dosha, quiz, footer, reviews | From the Figma: confirm licences for every one. |
+| Figma quiz image (not in repo) | n/a | **Adobe Stock watermark.** Deliberately not used. If wanted, license it properly. |
 
 The Pinterest images only live in `archive/` and `reference/` now. They must not be carried into any new live section.

@@ -22,13 +22,18 @@ Open `index.html` in a browser. That's it.
 index.html                 the page
 css/tokens.css             colours, fonts, type scale: change brand values HERE only
 css/base.css               reset + global styles (focus rings, etc.)
+css/components.css         shared pieces: buttons, eyebrows, pills, carousel controls, scroll-reveal CSS
 css/sections/*.css         one file per section
+js/motion.js               scroll reveals, word-by-word headings, parallax, toast
+js/carousel.js             any element with data-carousel gets arrows + dots
 js/sections/*.js           one file per section that needs behaviour
-assets/images/             images used by the live page
+assets/images/             hero + logo images
+assets/images/home/        images for the sections below the hero (from the Figma)
 reference/                 Zoya's original design build. DO NOT EDIT.
 archive/dosha-split-door/  original scroll-pinned dosha section (portfolio, not used live)
 docs/screenshots/          verification + review screenshots
 handoff.md                 project brief
+DESIGN-SYSTEM.md           tokens + components: read this before styling anything
 DECISIONS.md               every design decision + reasoning, client to-dos, images to replace
 ```
 
@@ -36,8 +41,10 @@ DECISIONS.md               every design decision + reasoning, client to-dos, ima
 1. Write the markup in `index.html` inside `<main>`.
 2. Create `css/sections/<name>.css` and link it in the `<head>` after the others.
 3. If it needs JS, create `js/sections/<name>.js` and add a `<script>` at the bottom of `<body>`.
-4. Use only tokens from `tokens.css`. New token? Add it there and log it in `DECISIONS.md`.
+4. Animate with `data-reveal` / `data-split` (see the top of `js/motion.js`) instead of writing new JS.
+5. Use only tokens from `tokens.css`. New token? Add it there and log it in `DECISIONS.md`.
 
 ## Status
 - ✅ Announcement bar, navbar, hero: ported pixel-exact from the reference
-- ⏳ Everything below the hero: next, one section at a time
+- ✅ Full homepage v1 below the hero (from the Figma design system): trust, bestsellers, dosha, quiz, reviews, ingredients, story, footer + newsletter
+- ⏳ Zoya's review, then refine section by section

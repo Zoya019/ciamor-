@@ -1,0 +1,148 @@
+/* ==========================================================================
+   DOSHA EXPLAINER
+   Dark leafy intro band → three tall panels that overlap its bottom edge.
+   Hover / keyboard focus widens a panel and reveals its details.
+   ========================================================================== */
+
+.dosha { padding-bottom: var(--section-pad); }
+
+/* ---- Intro band --------------------------------------------------------- */
+.dosha__intro {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(520px, 78vh, 760px);
+  padding-block: var(--section-pad) 200px;     /* bottom room for the panels to overlap */
+  overflow: hidden;
+  color: var(--color-white);
+  text-align: center;
+}
+.dosha__intro-bg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform: scale(1.12);                      /* extra size so parallax never shows an edge */
+}
+.dosha__intro::after {                          /* darken for legibility */
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(var(--color-ink-rgb), 0.45), rgba(var(--color-ink-rgb), 0.72));
+}
+.dosha__intro-text { position: relative; z-index: 1; max-width: 900px; }
+.eyebrow--light { color: rgba(var(--color-white-rgb), 0.8); }
+.dosha__title {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+}
+.dosha__title em { font-style: italic; }
+.dosha__lead {
+  max-width: 52ch;
+  margin: var(--space-5) auto 0;
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  color: rgba(var(--color-white-rgb), 0.86);
+}
+
+/* ---- Panels ----------------------------------------------------------- */
+.dosha__panels {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  display: flex;
+  gap: var(--space-4);
+  height: clamp(540px, 72vh, 700px);
+  margin-top: -150px;
+}
+.dosha-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;                     /* lets flex items shrink below their text width */
+  overflow: hidden;
+  color: var(--color-white);
+  box-shadow: var(--shadow-float);
+  transition: flex-grow var(--dur-slow) var(--ease-in-out);
+}
+.dosha-panel:hover,
+.dosha-panel:focus-within { flex-grow: 1.75; }
+
+.dosha-panel img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 1.6s var(--ease-out);
+}
+.dosha-panel:hover img { transform: scale(1.06); }
+.dosha-panel::after {               /* bottom shade under the text */
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(var(--color-ink-rgb), 0) 35%, rgba(var(--color-ink-rgb), 0.82) 100%);
+}
+
+.dosha-panel__body {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  padding: clamp(22px, 2.4vw, 36px);
+}
+.dosha-panel__element {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.dosha-panel__name {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 2rem + 2vw, 4rem);
+  font-weight: 500;
+  line-height: 1;
+}
+.dosha-panel__tagline { margin-top: 10px; font-size: var(--text-body); }
+
+/* Height animation trick: a 1-row grid going from 0fr to 1fr animates
+   smoothly to the content's natural height (no fixed max-height guess). */
+.dosha-panel__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--dur-base) var(--ease-in-out), opacity var(--dur-base);
+}
+.dosha-panel__more > div { overflow: hidden; min-width: 260px; }
+.dosha-panel:hover .dosha-panel__more,
+.dosha-panel:focus-within .dosha-panel__more { grid-template-rows: 1fr; opacity: 1; transition-delay: 150ms; }
+
+.dosha-panel__desc {
+  margin-top: var(--space-4);
+  max-width: 38ch;
+  font-size: var(--text-ui);
+  line-height: var(--leading-body);
+  color: rgba(var(--color-white-rgb), 0.88);
+}
+.dosha-panel__facts { margin: var(--space-4) 0 var(--space-5); display: grid; gap: 10px; }
+.dosha-panel__facts dt { font-size: var(--text-xs); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.65; }
+.dosha-panel__facts dd { font-size: var(--text-ui); margin-top: 2px; }
+
+.dosha__prompt {
+  margin-top: clamp(36px, 4vw, 56px);
+  text-align: center;
+  font-size: var(--text-lead);
+  color: var(--color-text-secondary);
+}
+.dosha__prompt .link-arrow { margin-left: 8px; color: var(--color-text-primary); font-size: var(--text-lead); }
+
+/* Touch screens and narrow layouts: stack, details always open */
+@media (hover: none), (max-width: 900px) {
+  .dosha-panel__more { grid-template-rows: 1fr; opacity: 1; }
+  /* All the copy is showing, so it covers more of the photo: deepen the shade
+     (Vata's pale pink sky made the small labels unreadable without this) */
+  .dosha-panel::after {
+    background: linear-gradient(180deg, rgba(var(--color-ink-rgb), 0.1) 0%, rgba(var(--color-ink-rgb), 0.55) 40%, rgba(var(--color-ink-rgb), 0.88) 100%);
+  }
+}
+@media (max-width: 900px) {
+  .dosha__panels { flex-direction: column; height: auto; margin-top: -120px; }
+  .dosha-panel { min-height: 500px; flex: none; }
+  .dosha-panel:hover, .dosha-panel:focus-within { flex-grow: 0; }
+  .dosha__intro { padding-bottom: 160px; }
+}

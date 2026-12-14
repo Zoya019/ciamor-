@@ -8,21 +8,35 @@
   <!-- Fonts. preconnect opens the connection to Google early so text appears sooner -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- 600 weights added for card titles + product names (hero only uses 400/500) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Order matters: tokens → base → one file per section -->
+  <!-- Tells the CSS "JavaScript is running", so scroll-reveal animations may
+       start hidden. Without JS, nothing is ever hidden. -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Order matters: tokens → base → shared components → one file per section -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/sections/announce.css">
   <link rel="stylesheet" href="css/sections/nav.css">
   <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/trust.css">
+  <link rel="stylesheet" href="css/sections/shop.css">
+  <link rel="stylesheet" href="css/sections/dosha.css">
+  <link rel="stylesheet" href="css/sections/quiz.css">
+  <link rel="stylesheet" href="css/sections/reviews.css">
+  <link rel="stylesheet" href="css/sections/ingredients.css">
+  <link rel="stylesheet" href="css/sections/story.css">
+  <link rel="stylesheet" href="css/sections/footer.css">
 </head>
 <body>
 
   <!-- ================= ANNOUNCEMENT BAR ================= -->
-  <!-- [CLIENT: announcement text]. Empty in the reference build too. -->
+  <!-- [CLIENT: confirm announcement copy]. Was empty in the reference. -->
   <div class="announce-bar">
-    &nbsp;
+    <p class="announce-bar__text"><span class="announce-bar__lead">Not sure where to start? </span><a href="#quiz">Find your dosha with the Skin Quiz</a></p>
   </div>
 
 
@@ -129,10 +143,533 @@
       </div>
     </section>
 
-    <!-- Next sections go here, one at a time -->
+    <!-- ================= TRUST BAR =================
+         Slow marquee of brand promises. The second list is a copy so the
+         loop is seamless; screen readers skip it (aria-hidden).
+         ⚠ [CLIENT] every claim here must be verified (see DECISIONS.md). -->
+    <section class="trust" aria-label="Why Ciamor">
+      <div class="trust__marquee">
+        <div class="trust__track">
+          <ul class="trust__list">
+            <li>100% Ayurvedic</li>
+            <li>Dermatologist Tested</li>
+            <li>No Parabens</li>
+            <li>Cruelty Free</li>
+            <li>2,300+ Verified Reviews</li>
+            <li>Ships Internationally</li>
+            <li>Free Shipping Above $XX</li>
+          </ul>
+          <ul class="trust__list" aria-hidden="true">
+            <li>100% Ayurvedic</li>
+            <li>Dermatologist Tested</li>
+            <li>No Parabens</li>
+            <li>Cruelty Free</li>
+            <li>2,300+ Verified Reviews</li>
+            <li>Ships Internationally</li>
+            <li>Free Shipping Above $XX</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Pause control: anything that moves for more than 5s needs one (WCAG 2.2.2) -->
+      <button class="trust__toggle" type="button" aria-pressed="false">
+        <span class="visually-hidden">Pause scrolling text</span>
+        <svg class="trust__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        <svg class="trust__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+      </button>
+    </section>
+
+
+    <!-- ================= BESTSELLERS / SHOP ================= -->
+    <section class="section shop" id="shop" aria-labelledby="shop-title">
+      <div class="container">
+
+        <header class="shop__head">
+          <div>
+            <span class="eyebrow" data-reveal>Bestsellers</span>
+            <h2 class="section-title" id="shop-title" data-split>Our bestselling <em>rituals</em></h2>
+            <!-- [CLIENT] verify rating + review count -->
+            <p class="shop__rating" data-reveal><span class="stars" aria-hidden="true">★★★★★</span> 4.8 average · 2,300+ verified reviews</p>
+          </div>
+          <a href="#" class="btn btn--outline" data-reveal>Explore the shop <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </header>
+
+        <!-- Tabs: role="tablist" + arrow-key support in js/sections/shop.js.
+             "Shop by Dosha" tab removed: the dosha section below does that job. -->
+        <div class="shop__bar" data-reveal>
+          <div class="tabs" role="tablist" aria-label="Browse products">
+            <button class="tab" role="tab" id="tab-all" aria-controls="panel-all" aria-selected="true">All products</button>
+            <button class="tab" role="tab" id="tab-category" aria-controls="panel-category" aria-selected="false" tabindex="-1">By category</button>
+            <button class="tab" role="tab" id="tab-concern" aria-controls="panel-concern" aria-selected="false" tabindex="-1">By concern</button>
+          </div>
+        </div>
+
+        <!-- Panel 1: product carousel -->
+        <div class="tab-panel" role="tabpanel" id="panel-all" aria-labelledby="tab-all" data-carousel>
+          <div class="shop__arrows carousel-controls">
+            <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous products">←</button>
+            <button class="carousel-btn" type="button" data-carousel-next aria-label="Next products">→</button>
+          </div>
+
+          <!-- [CLIENT] product data: only "Hydrating Face Scrub" is real (it's on the jar label).
+               Names, prices, ratings and dosha tags below are placeholders. -->
+          <ul class="scroller products" data-carousel-track data-stagger="90">
+            <li class="product-card" data-reveal>
+              <div class="product-card__media">
+                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
+                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Hydrating Face Scrub jar" loading="lazy" width="900" height="972">
+                <a class="product-card__dosha" href="#doshas">Vata</a>
+                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save Hydrating Face Scrub to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <form class="product-card__quick" aria-label="Quick add Hydrating Face Scrub">
+                  <label><input type="radio" name="p1" value="subscribe"> Subscribe &amp; save 15%</label>
+                  <label><input type="radio" name="p1" value="once" checked> One-time purchase</label>
+                  <button class="btn btn--primary" type="submit">Add to bag</button>
+                </form>
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__name"><a href="#">Hydrating Face Scrub</a></h3>
+                <p class="product-card__price">$XX.XX</p>
+                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
+              </div>
+            </li>
+            <li class="product-card" data-reveal>
+              <div class="product-card__media">
+                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
+                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
+                <a class="product-card__dosha" href="#doshas">Pitta</a>
+                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <form class="product-card__quick" aria-label="Quick add product">
+                  <label><input type="radio" name="p2" value="subscribe"> Subscribe &amp; save 15%</label>
+                  <label><input type="radio" name="p2" value="once" checked> One-time purchase</label>
+                  <button class="btn btn--primary" type="submit">Add to bag</button>
+                </form>
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
+                <p class="product-card__price">$XX.XX</p>
+                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
+              </div>
+            </li>
+            <li class="product-card" data-reveal>
+              <div class="product-card__media">
+                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
+                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
+                <a class="product-card__dosha" href="#doshas">Kapha</a>
+                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <form class="product-card__quick" aria-label="Quick add product">
+                  <label><input type="radio" name="p3" value="subscribe"> Subscribe &amp; save 15%</label>
+                  <label><input type="radio" name="p3" value="once" checked> One-time purchase</label>
+                  <button class="btn btn--primary" type="submit">Add to bag</button>
+                </form>
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
+                <p class="product-card__price">$XX.XX</p>
+                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
+              </div>
+            </li>
+            <li class="product-card" data-reveal>
+              <div class="product-card__media">
+                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
+                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
+                <a class="product-card__dosha" href="#doshas">Vata</a>
+                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <form class="product-card__quick" aria-label="Quick add product">
+                  <label><input type="radio" name="p4" value="subscribe"> Subscribe &amp; save 15%</label>
+                  <label><input type="radio" name="p4" value="once" checked> One-time purchase</label>
+                  <button class="btn btn--primary" type="submit">Add to bag</button>
+                </form>
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
+                <p class="product-card__price">$XX.XX</p>
+                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
+              </div>
+            </li>
+            <li class="product-card" data-reveal>
+              <div class="product-card__media">
+                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
+                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
+                <a class="product-card__dosha" href="#doshas">Pitta</a>
+                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <form class="product-card__quick" aria-label="Quick add product">
+                  <label><input type="radio" name="p5" value="subscribe"> Subscribe &amp; save 15%</label>
+                  <label><input type="radio" name="p5" value="once" checked> One-time purchase</label>
+                  <button class="btn btn--primary" type="submit">Add to bag</button>
+                </form>
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
+                <p class="product-card__price">$XX.XX</p>
+                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
+              </div>
+            </li>
+            <li class="product-card" data-reveal>
+              <div class="product-card__media">
+                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
+                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
+                <a class="product-card__dosha" href="#doshas">Kapha</a>
+                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <form class="product-card__quick" aria-label="Quick add product">
+                  <label><input type="radio" name="p6" value="subscribe"> Subscribe &amp; save 15%</label>
+                  <label><input type="radio" name="p6" value="once" checked> One-time purchase</label>
+                  <button class="btn btn--primary" type="submit">Add to bag</button>
+                </form>
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
+                <p class="product-card__price">$XX.XX</p>
+                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
+              </div>
+            </li>
+          </ul>
+          <div class="carousel-dots" data-carousel-dots></div>
+        </div>
+
+        <!-- Panel 2: categories. [CLIENT] category photography needed -->
+        <div class="tab-panel" role="tabpanel" id="panel-category" aria-labelledby="tab-category" hidden>
+          <ul class="categories">
+            <li><a class="category-card" href="#"><img src="assets/images/home/ingredient-aloe.webp" alt="" loading="lazy"><span class="glass-pill">Cleansers</span></a></li>
+            <li><a class="category-card" href="#"><img src="assets/images/home/product-podium.webp" alt="" loading="lazy"><span class="glass-pill">Scrubs</span></a></li>
+            <li><a class="category-card" href="#"><img src="assets/images/home/ingredient-turmeric.webp" alt="" loading="lazy"><span class="glass-pill">Masks</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Panel 3: concerns. Plain-language problems, no dosha jargon needed -->
+        <div class="tab-panel" role="tabpanel" id="panel-concern" aria-labelledby="tab-concern" hidden>
+          <p class="concerns__title">What's your skin telling you?</p>
+          <ul class="concerns">
+            <li><a href="#">Dryness &amp; tightness</a></li>
+            <li><a href="#">Redness &amp; sensitivity</a></li>
+            <li><a href="#">Breakouts</a></li>
+            <li><a href="#">Excess oil</a></li>
+            <li><a href="#">Dullness</a></li>
+            <li><a href="#">Uneven tone</a></li>
+            <li><a href="#">Fine lines</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================= DOSHA EXPLAINER =================
+         Replaces the 5-screen split-door section (archived).
+         Three panels side by side; hovering or focusing one widens it and
+         reveals the detail. Normal scrolling throughout. -->
+    <section class="dosha" id="doshas" aria-labelledby="dosha-title">
+      <div class="dosha__intro">
+        <img class="dosha__intro-bg" src="assets/images/home/dosha-intro-leaves.webp" alt="" loading="lazy" data-parallax="0.15">
+        <div class="container dosha__intro-text">
+          <span class="eyebrow eyebrow--light" data-reveal>The Ayurvedic way</span>
+          <h2 class="dosha__title" id="dosha-title" data-split>Your skin has a <em>nature.</em></h2>
+          <p class="dosha__lead" data-reveal>Ayurveda describes three skin natures, called doshas. Find the one that sounds like you. It tells you what your skin really needs.</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="dosha__panels" data-stagger="120">
+          <li class="dosha-panel" data-reveal>
+            <img src="assets/images/home/dosha-vata.webp" alt="" loading="lazy">
+            <div class="dosha-panel__body">
+              <p class="dosha-panel__element">Air &amp; Space</p>
+              <h3 class="dosha-panel__name">Vata</h3>
+              <p class="dosha-panel__tagline">Dry, tight &amp; easily dehydrated</p>
+              <div class="dosha-panel__more">
+                <div>
+                  <p class="dosha-panel__desc">Feels tight after cleansing and flakes in cold or dry weather.</p>
+                  <dl class="dosha-panel__facts">
+                    <div><dt>Your ritual</dt><dd>Hydration · Repair · Protection</dd></div>
+                    <div><dt>Key ingredients</dt><dd>Ashwagandha · Saffron · Moringa · Aloe Vera</dd></div>
+                  </dl>
+                  <a class="link-arrow" href="#">Shop Vata <span class="link-arrow__icon" aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="dosha-panel" data-reveal>
+            <img src="assets/images/home/dosha-pitta.webp" alt="" loading="lazy">
+            <div class="dosha-panel__body">
+              <p class="dosha-panel__element">Fire &amp; Water</p>
+              <h3 class="dosha-panel__name">Pitta</h3>
+              <p class="dosha-panel__tagline">Warm, flushed &amp; breakout-prone</p>
+              <div class="dosha-panel__more">
+                <div>
+                  <p class="dosha-panel__desc">Reddens easily and reacts to heat, sun, stress and harsh products.</p>
+                  <dl class="dosha-panel__facts">
+                    <div><dt>Your ritual</dt><dd>Cooling · Soothing · Balancing</dd></div>
+                    <div><dt>Key ingredients</dt><dd>Manjistha · Sandalwood · Aloe Vera · Green Tea</dd></div>
+                  </dl>
+                  <a class="link-arrow" href="#">Shop Pitta <span class="link-arrow__icon" aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="dosha-panel" data-reveal>
+            <img src="assets/images/home/dosha-kapha.webp" alt="" loading="lazy">
+            <div class="dosha-panel__body">
+              <p class="dosha-panel__element">Water &amp; Earth</p>
+              <h3 class="dosha-panel__name">Kapha</h3>
+              <p class="dosha-panel__tagline">Oily, congested &amp; dull</p>
+              <div class="dosha-panel__more">
+                <div>
+                  <p class="dosha-panel__desc">Shiny by midday, with clogged pores and a glow that fades.</p>
+                  <dl class="dosha-panel__facts">
+                    <div><dt>Your ritual</dt><dd>Detox · Clarity · Balance</dd></div>
+                    <div><dt>Key ingredients</dt><dd>Neem · Tulsi · Wild Turmeric · Coriander</dd></div>
+                  </dl>
+                  <a class="link-arrow" href="#">Shop Kapha <span class="link-arrow__icon" aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <p class="dosha__prompt" data-reveal>Not sure which one sounds like you? <a class="link-arrow" href="#quiz">Take the Skin Quiz <span class="link-arrow__icon" aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+
+
+    <!-- ================= SKIN QUIZ =================
+         The dosha section says WHAT the types are; this one says HOW the quiz works. -->
+    <section class="section quiz" id="quiz" aria-labelledby="quiz-title">
+      <div class="container quiz__grid">
+        <div class="quiz__media">
+          <figure class="quiz__photo" data-reveal="clip">
+            <img src="assets/images/home/quiz-cream-on-skin.webp" alt="Close-up of cream being smoothed onto a cheek" loading="lazy" width="1200" height="800">
+          </figure>
+          <p class="quiz__chip glass-pill" aria-hidden="true">Vata · Pitta · Kapha</p>
+        </div>
+
+        <div class="quiz__content">
+          <span class="eyebrow" data-reveal>The Skin Quiz</span>
+          <h2 class="section-title" id="quiz-title" data-split>Not sure which dosha <em>you are?</em></h2>
+          <p class="section-lead" data-reveal>Answer a few questions about how your skin feels and behaves. We'll match you to your dosha and build a ritual around it.</p>
+
+          <ol class="quiz__steps" data-stagger="110">
+            <li data-reveal><span class="quiz__num">01</span><div><h3>Tell us about your skin</h3><p>How it feels, when it reacts, what it craves.</p></div></li>
+            <li data-reveal><span class="quiz__num">02</span><div><h3>Discover your dosha</h3><p>Vata, Pitta or Kapha, explained in plain words.</p></div></li>
+            <li data-reveal><span class="quiz__num">03</span><div><h3>Get your ritual</h3><p>A routine matched to your skin, morning to night.</p></div></li>
+          </ol>
+
+          <div class="quiz__cta" data-reveal>
+            <a href="#" class="btn btn--primary">Take the Skin Quiz <span class="btn__arrow" aria-hidden="true">↗</span></a>
+            <!-- [CLIENT] confirm: is it free / how long does it take? -->
+            <span class="quiz__meta">Free · Takes a few minutes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= REVIEWS =================
+         [CLIENT] All review content is placeholder. Plug in real reviews from
+         the review platform. Never invent names or quotes. -->
+    <section class="section section--alt reviews" id="reviews" aria-labelledby="reviews-title" data-carousel>
+      <div class="container">
+        <header class="reviews__head">
+          <div>
+            <span class="eyebrow" data-reveal>Reviews</span>
+            <h2 class="section-title" id="reviews-title" data-split>Real skin, <em>real rituals</em></h2>
+          </div>
+          <div class="reviews__summary" data-reveal>
+            <p class="reviews__score">4.8</p>
+            <div>
+              <p class="stars" aria-hidden="true">★★★★★</p>
+              <p class="reviews__count">from 2,300+ verified reviews</p>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous reviews">←</button>
+              <button class="carousel-btn" type="button" data-carousel-next aria-label="Next reviews">→</button>
+            </div>
+          </div>
+        </header>
+      </div>
+
+      <ul class="scroller reviews__track" data-carousel-track data-stagger="90" aria-label="Customer reviews">
+        <li class="review-card" data-reveal>
+          <p class="stars" aria-label="Rated 5 out of 5">★★★★★</p>
+          <blockquote class="review-card__quote">"Verified customer review goes here. Real words from a real customer, two to four sentences long."</blockquote>
+          <footer class="review-card__author">
+            <span class="review-card__avatar" aria-hidden="true">C</span>
+            <div><p class="review-card__name">Customer name</p><p class="review-card__meta">Verified customer · Vata ritual</p></div>
+          </footer>
+        </li>
+        <li class="review-card review-card--video" data-reveal>
+          <img src="assets/images/home/review-video-poster.webp" alt="" loading="lazy">
+          <!-- [CLIENT] customer video (with consent). Decorative until a real video exists. -->
+          <span class="review-card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <div class="review-card__video-meta">
+            <p class="stars" aria-label="Rated 5 out of 5">★★★★★</p>
+            <p class="review-card__name">Video review</p>
+            <p class="review-card__meta">Verified customer · Pitta ritual</p>
+          </div>
+        </li>
+        <li class="review-card" data-reveal>
+          <p class="stars" aria-label="Rated 5 out of 5">★★★★★</p>
+          <blockquote class="review-card__quote">"Verified customer review goes here. Real words from a real customer, two to four sentences long."</blockquote>
+          <footer class="review-card__author">
+            <span class="review-card__avatar" aria-hidden="true">C</span>
+            <div><p class="review-card__name">Customer name</p><p class="review-card__meta">Verified customer · Kapha ritual</p></div>
+          </footer>
+        </li>
+        <li class="review-card" data-reveal>
+          <p class="stars" aria-label="Rated 5 out of 5">★★★★★</p>
+          <blockquote class="review-card__quote">"Verified customer review goes here. Real words from a real customer, two to four sentences long."</blockquote>
+          <footer class="review-card__author">
+            <span class="review-card__avatar" aria-hidden="true">C</span>
+            <div><p class="review-card__name">Customer name</p><p class="review-card__meta">Verified customer · Pitta ritual</p></div>
+          </footer>
+        </li>
+        <li class="review-card" data-reveal>
+          <p class="stars" aria-label="Rated 5 out of 5">★★★★★</p>
+          <blockquote class="review-card__quote">"Verified customer review goes here. Real words from a real customer, two to four sentences long."</blockquote>
+          <footer class="review-card__author">
+            <span class="review-card__avatar" aria-hidden="true">C</span>
+            <div><p class="review-card__name">Customer name</p><p class="review-card__meta">Verified customer · Vata ritual</p></div>
+          </footer>
+        </li>
+      </ul>
+      <div class="carousel-dots" data-carousel-dots></div>
+    </section>
+
+
+    <!-- ================= INGREDIENTS =================
+         Traditional-use framing only: no medical or efficacy claims. -->
+    <section class="section ingredients" id="ingredients" aria-labelledby="ingredients-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <span class="eyebrow" data-reveal>Ingredients</span>
+          <h2 class="section-title" id="ingredients-title" data-split>Ayurvedic wisdom, <em>grown by nature</em></h2>
+          <p class="section-lead" data-reveal>Every formula starts with plants Ayurveda has relied on for centuries. Here are three you'll find across our rituals.</p>
+        </header>
+
+        <ul class="ingredients__grid" data-stagger="130">
+          <li class="ingredient-card" data-reveal>
+            <img src="assets/images/home/ingredient-neem.webp" alt="Fresh neem leaves being rinsed in water" loading="lazy">
+            <span class="glass-pill ingredient-card__name">Neem</span>
+            <div class="ingredient-card__body">
+              <p class="ingredient-card__tag">In our Kapha ritual</p>
+              <p>Ayurveda's great purifier. Its bitter leaves have long been used to keep oily, congested skin clear and balanced.</p>
+            </div>
+          </li>
+          <li class="ingredient-card" data-reveal>
+            <img src="assets/images/home/ingredient-turmeric.webp" alt="Wild turmeric roots beside a bowl of turmeric powder" loading="lazy">
+            <span class="glass-pill ingredient-card__name">Wild Turmeric</span>
+            <div class="ingredient-card__body">
+              <p class="ingredient-card__tag">In our Kapha ritual</p>
+              <p>The golden root of Ayurvedic beauty rituals, traditionally used to bring brightness back to dull, tired-looking skin.</p>
+            </div>
+          </li>
+          <li class="ingredient-card" data-reveal>
+            <img src="assets/images/home/ingredient-aloe.webp" alt="Aloe vera plant seen from above" loading="lazy">
+            <span class="glass-pill ingredient-card__name">Aloe Vera</span>
+            <div class="ingredient-card__body">
+              <p class="ingredient-card__tag">In our Vata &amp; Pitta rituals</p>
+              <p>A cool, water-rich gel Ayurveda reaches for whenever skin feels dry, hot or irritated.</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="ingredients__cta" data-reveal>
+          <a href="#" class="btn btn--outline">Explore the full ingredient guide <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= BRAND STORY ================= -->
+    <section class="story" aria-labelledby="story-title">
+      <img class="story__bg" src="assets/images/home/story-model.webp" alt="" loading="lazy" data-parallax="0.1">
+      <div class="container story__content">
+        <span class="eyebrow" data-reveal>Our story</span>
+        <h2 class="story__title" id="story-title" data-split>Just nature, <em>nothing else.</em></h2>
+        <!-- [CLIENT] confirm brand story copy -->
+        <p class="story__text" data-reveal>Ciamor is built on a simple idea from Ayurveda: no two skins are the same. So we formulate for your skin's nature, with plants Ayurveda has trusted for generations.</p>
+        <a class="link-arrow" href="#" data-reveal>Read our story <span class="link-arrow__icon" aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
   </main>
 
+
+  <!-- ================= FOOTER + NEWSLETTER ================= -->
+  <footer class="footer">
+    <img class="footer__bg" src="assets/images/home/dosha-intro-leaves.webp" alt="" loading="lazy">
+    <div class="container">
+      <div class="footer__panel" data-reveal>
+
+        <div class="footer__newsletter">
+          <h2 class="footer__title">Become a <em>Ciamorist.</em></h2>
+          <!-- [CLIENT] confirm the 10% first-order offer -->
+          <p class="footer__offer">Rituals, ingredient stories and 10% off your first order.</p>
+          <form class="newsletter" novalidate>
+            <label class="visually-hidden" for="nl-email">Email address</label>
+            <input class="newsletter__input" id="nl-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+            <button class="btn btn--light" type="submit">Subscribe</button>
+            <p class="newsletter__msg" role="status" aria-live="polite"></p>
+          </form>
+          <p class="footer__fine">By subscribing you agree to our <a href="#">Privacy Policy</a>. Unsubscribe anytime.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer">
+          <div>
+            <h3>Shop</h3>
+            <ul><li><a href="#">All products</a></li><li><a href="#doshas">Shop by dosha</a></li><li><a href="#">Shop by concern</a></li><li><a href="#">Shop by category</a></li><li><a href="#">Gift cards</a></li></ul>
+          </div>
+          <div>
+            <h3>About</h3>
+            <ul><li><a href="#">Our story</a></li><li><a href="#">Ayurveda</a></li><li><a href="#quiz">Skin Quiz</a></li><li><a href="#">Journal</a></li><li><a href="#">Press</a></li></ul>
+          </div>
+          <div>
+            <h3>Help</h3>
+            <ul><li><a href="#">FAQs</a></li><li><a href="#">Shipping &amp; returns</a></li><li><a href="#">Contact us</a></li><li><a href="#">Track my order</a></li></ul>
+          </div>
+          <div>
+            <h3>Connect</h3>
+            <ul class="footer__social">
+              <li><a href="#" aria-label="Ciamor on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8"/></svg></a></li>
+              <li><a href="#" aria-label="Ciamor on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3.5H9V21h3.5v-8.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg></a></li>
+              <li><a href="#" aria-label="Ciamor on Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-3.3 17.4c0-.8 0-1.7.2-2.4l1.2-5.1s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.5 2.1-.8 3.3-.2 1 .5 1.8 1.5 1.8 1.8 0 3-2.3 3-5 0-2.1-1.4-3.6-3.9-3.6a4.4 4.4 0 0 0-4.6 4.5c0 .8.2 1.4.6 1.8.2.2.2.3.1.5l-.2.7c0 .2-.2.3-.4.2-1.2-.5-1.7-1.8-1.7-3.3 0-2.5 2.1-5.4 6.2-5.4 3.3 0 5.5 2.4 5.5 5 0 3.4-1.9 6-4.7 6-.9 0-1.8-.5-2.1-1.1l-.6 2.3c-.2.8-.6 1.6-1 2.2A9 9 0 1 0 12 3z"/></svg></a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="footer__bottom">
+          <p>© 2026 Ciamor. All rights reserved.</p>
+          <ul class="footer__legal"><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li></ul>
+          <!-- [CLIENT] which countries/currencies? -->
+          <label class="footer__region">
+            <span class="visually-hidden">Country and currency</span>
+            <select>
+              <option>United States (USD $)</option>
+              <option>United Kingdom (GBP £)</option>
+              <option>European Union (EUR €)</option>
+              <option>Canada (CAD $)</option>
+              <option>Australia (AUD $)</option>
+            </select>
+          </label>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
   <script src="js/sections/nav.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/sections/trust.js"></script>
+  <script src="js/sections/shop.js"></script>
+  <script src="js/sections/footer.js"></script>
 </body>
 </html>

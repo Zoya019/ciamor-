@@ -1,0 +1,83 @@
+/* ==========================================================================
+   TRUST BAR: slow editorial marquee
+   Same beige as the page so the hero's bottom fade flows straight into it.
+   ========================================================================== */
+.trust {
+  position: relative;
+  background: var(--color-bg-primary);
+  padding-block: clamp(36px, 5vw, 64px);
+  border-bottom: 1px solid var(--color-line);
+  overflow: hidden;
+}
+
+/* Fade both edges so items drift in and out instead of being chopped */
+.trust__marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Two identical lists side by side; moving the pair by -50% lands the
+   second list exactly where the first started = seamless loop */
+.trust__track {
+  display: flex;
+  width: max-content;
+  animation: trust-scroll 48s linear infinite;
+}
+.trust__list { display: flex; list-style: none; flex-shrink: 0; }
+.trust__list li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.75rem);   /* 26 → 44px */
+  font-weight: 400;
+  color: var(--color-text-primary);
+}
+.trust__list li:nth-child(even) { font-style: italic; }     /* editorial rhythm */
+
+/* Separator = the gold four-point sparkle from the logo */
+.trust__list li::after {
+  content: '✦';
+  font-style: normal;
+  font-size: 0.42em;
+  color: var(--color-brand-gold);
+  margin-inline: clamp(24px, 3vw, 48px);
+}
+
+@keyframes trust-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.trust:hover .trust__track,
+.trust.is-paused .trust__track { animation-play-state: paused; }
+
+/* Pause / play button */
+.trust__toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 10px;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  display: grid; place-items: center;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity var(--dur-fast);
+}
+.trust__toggle:hover, .trust__toggle:focus-visible { opacity: 1; }
+.trust__toggle svg { width: 12px; height: 12px; fill: currentColor; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.trust__icon-play { display: none; }
+.trust.is-paused .trust__icon-pause { display: none; }
+.trust.is-paused .trust__icon-play  { display: block; }
+
+/* Reduced motion: no movement at all, items simply wrap and centre */
+@media (prefers-reduced-motion: reduce) {
+  .trust__track { animation: none; width: auto; justify-content: center; }
+  .trust__list { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+  .trust__list[aria-hidden="true"], .trust__toggle { display: none; }
+  .trust__marquee { -webkit-mask-image: none; mask-image: none; }
+  .trust__list li { font-size: var(--text-h3); }
+}

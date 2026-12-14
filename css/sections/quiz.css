@@ -1,0 +1,62 @@
+/* ==========================================================================
+   SKIN QUIZ: image left, "how it works" right
+   ========================================================================== */
+
+.quiz__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(40px, 6vw, 110px);
+  align-items: center;
+}
+
+.quiz__media { position: relative; }
+.quiz__photo { aspect-ratio: 4 / 5; overflow: hidden; }
+.quiz__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Floating glass chip: drifts gently so the block feels alive */
+.quiz__chip {
+  position: absolute;
+  right: -18px; bottom: 48px;
+  padding: 14px 24px;
+  font-family: var(--font-display);
+  font-size: var(--text-accent);
+  font-style: italic;
+  font-weight: 500;
+  box-shadow: var(--shadow-card);
+  animation: chip-float 6s ease-in-out infinite;
+}
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.quiz__steps { list-style: none; margin-top: var(--space-7); border-top: 1px solid var(--color-line); }
+.quiz__steps li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: baseline;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--color-line);
+}
+.quiz__num {
+  font-family: var(--font-display);
+  font-size: var(--text-numeral);
+  font-style: italic;
+  color: var(--color-accent);
+}
+.quiz__steps h3 { font-size: var(--text-body); font-weight: 500; }
+.quiz__steps p  { margin-top: 4px; font-size: var(--text-ui); color: var(--color-text-secondary); }
+
+.quiz__cta {
+  margin-top: var(--space-7);
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: var(--space-5);
+}
+.quiz__meta { font-size: var(--text-fine); letter-spacing: 0.04em; color: var(--color-text-secondary); }
+
+@media (max-width: 900px) {
+  .quiz__grid { grid-template-columns: 1fr; }
+  .quiz__photo { aspect-ratio: 4 / 3; }
+  .quiz__chip { right: 16px; bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .quiz__chip { animation: none; } }

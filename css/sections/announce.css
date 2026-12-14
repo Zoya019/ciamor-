@@ -21,3 +21,19 @@
   color: var(--color-text-secondary);
   letter-spacing: 0.04em;
 }
+
+/* Added Dec 2026: the bar now carries copy (centred) and a link */
+.announce-bar { justify-content: center; text-align: center; }
+.announce-bar__text a {
+  color: var(--color-text-primary);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* Keep the bar exactly as tall as in the reference (40px), so the navbar
+   and hero sit at the same position as Zoya's original. */
+.announce-bar { min-height: 40px; }
+.announce-bar__text { white-space: nowrap; }
+@media (max-width: 480px) {
+  .announce-bar__lead { display: none; }   /* phones: just the link, on one line */
+}

@@ -1,0 +1,58 @@
+/* ==========================================================================
+   BRAND STORY: full-bleed photo band, text on the plain left side of the photo
+   ========================================================================== */
+
+.story {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(560px, 88vh, 820px);
+  overflow: hidden;
+  background: var(--color-bg-alt);
+}
+.story__bg {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 70% center;   /* keeps her face on the right */
+  transform: scale(1.12);
+}
+.story__content { position: relative; z-index: 1; }
+
+/* A wash in the photo's own tan, fading out before her face, so the copy
+   always sits on a clean background whatever the screen width. */
+.story::before {
+  content: '';
+  position: absolute; inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(var(--color-story-wash-rgb), 0.96) 0%,
+    rgba(var(--color-story-wash-rgb), 0.85) 32%,
+    rgba(var(--color-story-wash-rgb), 0) 58%);
+}
+.story__content > * { max-width: min(460px, 40vw); }   /* stays left of her face */
+.story__title {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+}
+.story__title em { font-style: italic; }
+.story__text {
+  margin: var(--space-5) 0 var(--space-6);
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  color: var(--color-text-primary);
+}
+.story .link-arrow { color: var(--color-text-primary); }
+
+/* Phones + tablets: photo on top, text underneath on the page colour.
+   (At 768px the text was landing on her face, so this kicks in up to 1023px.) */
+@media (max-width: 1023px) {
+  .story { display: block; min-height: 0; }
+  .story::before { display: none; }
+  .story__bg { position: relative; height: min(72vw, 560px); object-position: 78% center; }
+  .story__content { padding-block: var(--space-8); }
+  .story__content > * { max-width: 560px; }
+}

@@ -44,4 +44,70 @@
   --fs-body:     20px;   /* Body copy: Poppins Regular */
   --fs-label:    14px;   /* Small labels, pills: Poppins Light */
   --fs-fine:     12px;   /* Fine print, footer: Poppins Light */
+  /* ↑ The --fs-* scale above is the original docx scale. It's kept because the
+       hero hotspot and the archived split-door section use it.
+       NEW SECTIONS USE THE --text-* SCALE BELOW (matched to the hero). */
+
+
+  /* ======================================================================
+     EXTENDED SYSTEM (homepage v1, Dec 2026). See DESIGN-SYSTEM.md
+     ====================================================================== */
+
+  /* ---- Surfaces ---- */
+  --color-bg-alt:     #F4F0EC;   /* lighter cream: trust bar, reviews (from Figma) */
+  --color-surface:    #FFFFFF;   /* cards on light sections */
+  --color-ink:        #2B2118;   /* deepest brown: dark bands, footer glass text shadow */
+  --color-accent-dark:#4A3324;   /* button hover on light backgrounds */
+  --color-line:       rgba(88, 63, 48, 0.18);   /* hairlines, dividers, tab rails */
+  --color-ink-rgb:    43, 33, 24;
+  --color-story-wash-rgb: 201, 166, 130;   /* sampled from the story photo's tan backdrop */
+
+  /* ---- Type scale: matched to the hero ----
+     clamp(MIN, PREFERRED, MAX) = fluid size that grows with the screen
+     but never goes below MIN or above MAX. No breakpoints needed. */
+  --text-display: clamp(2.75rem, 1.9rem + 3.6vw, 4.75rem);  /* 44 → 76px  big statements */
+  --text-h2:      clamp(2.25rem, 1.75rem + 2.1vw, 3.5rem);  /* 36 → 56px  section titles (= hero headline at max) */
+  --text-h3:      clamp(1.625rem, 1.4rem + 0.9vw, 2.25rem); /* 26 → 36px  card titles (Cormorant) */
+  --text-lead:    clamp(1rem, 0.94rem + 0.25vw, 1.1875rem); /* 16 → 19px  intro paragraphs */
+  --text-body:    15px;                                      /* = hero subtext */
+  --text-sm:      13px;                                      /* = hero CTA: buttons, meta */
+  --text-xs:      11px;                                      /* eyebrows (uppercase) */
+  --text-ui:      14px;                                      /* card copy, links, form fields */
+  --text-fine:    12px;                                      /* legal lines, small meta */
+  --text-icon:    16px;                                      /* arrow glyphs inside round buttons */
+  /* Serif accents: glass pills, the quiz chip, review quotes (17px phone → 22px desktop) */
+  --text-accent:  clamp(1.0625rem, 0.95rem + 0.4vw, 1.375rem);
+  --text-numeral: 28px;                                      /* italic 01 / 02 / 03 step numbers */
+
+  --leading-tight: 1.08;   /* = hero headline */
+  --leading-snug:  1.3;
+  --leading-body:  1.65;
+  --tracking-eyebrow: 0.22em;
+  --tracking-cta:     0.06em;  /* = hero CTA */
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-5: 24px;  --space-6: 32px;  --space-7: 48px;  --space-8: 64px;
+  --space-9: 96px;  --space-10: 128px;
+  --section-pad: clamp(72px, 9vw, 140px);   /* vertical padding of every section */
+  --gutter:      clamp(20px, 4vw, 56px);    /* side padding: hero text sits at 4% / 56px */
+  --container:   1320px;
+
+  /* ---- Shape ---- */
+  --radius-none:  0;       /* buttons, images: Zoya's sharp edges */
+  --radius-pill:  999px;   /* glass labels, chips */
+  --radius-panel: 24px;    /* footer glass panel only */
+
+  /* ---- Elevation ---- */
+  --shadow-card:  0 18px 40px -18px rgba(var(--color-ink-rgb), 0.28);
+  --shadow-float: 0 30px 60px -20px rgba(var(--color-ink-rgb), 0.35);
+
+  /* ---- Motion ----
+     One family of curves so the whole page moves the same way. */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);   /* things arriving: fast start, soft landing */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);   /* things moving across (carousels, panels) */
+  --dur-fast:    200ms;   /* hover colour changes */
+  --dur-base:    450ms;   /* overlays, panels */
+  --dur-slow:    900ms;   /* image zooms */
+  --dur-reveal:  1100ms;  /* scroll reveals */
 }
