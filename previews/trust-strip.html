@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- PREVIEW PAGE: 4 trust-strip options under the real hero. Not part of the live homepage. -->
+  <base href="../">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Trust strip options · Ciamor preview</title>
+
+  <!-- Fonts. preconnect opens the connection to Google early so text appears sooner -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 600 weights added for card titles + product names (hero only uses 400/500) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tells the CSS "JavaScript is running", so scroll-reveal animations may
+       start hidden. Without JS, nothing is ever hidden. -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Order matters: tokens → base → shared components → one file per section -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections/announce.css">
+  <link rel="stylesheet" href="css/sections/nav.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/shop.css">
+  <link rel="stylesheet" href="css/sections/dosha.css">
+  <link rel="stylesheet" href="css/sections/quiz.css">
+  <link rel="stylesheet" href="css/sections/reviews.css">
+  <link rel="stylesheet" href="css/sections/ingredients.css">
+  <link rel="stylesheet" href="css/sections/story.css">
+  <link rel="stylesheet" href="css/sections/footer.css">
+  <link rel="stylesheet" href="previews/trust-options.css">
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <!-- [CLIENT: confirm announcement copy]. Was empty in the reference. -->
+  <div class="announce-bar">
+    <p class="announce-bar__text"><span class="announce-bar__lead">Not sure where to start? </span><a href="#quiz">Find your dosha with the Skin Quiz</a></p>
+  </div>
+
+
+  <!-- ================= NAVBAR (sits on top of the hero) ================= -->
+  <nav class="navbar" aria-label="Main">
+
+    <!-- Official logo (vector, includes the tagline). The alt text names the link for screen readers. -->
+    <a href="#" class="nav-logo">
+      <img class="nav-logo__img" src="assets/images/logo.svg" alt="Ciamor: Just Nature, Nothing Else. Home" width="175" height="64">
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">About us</a></li>
+      <li><a href="#">Skin Quiz</a></li>
+      <li><a href="#">Ayurveda</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Gift Cards</a></li>
+    </ul>
+
+    <!-- aria-expanded tells screen readers whether the menu is open (JS updates it) -->
+    <button class="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-icons">
+      <button class="nav-icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="16.5" y1="16.5" x2="22" y2="22"/>
+        </svg>
+      </button>
+      <button class="nav-icon-btn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"/>
+          <circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 001.98 1.61h9.72a2 2 0 001.98-1.61L23 6H6"/>
+        </svg>
+      </button>
+      <button class="nav-icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ================= MOBILE MENU ================= -->
+  <div class="mobile-menu" id="mobileMenu" aria-label="Menu">
+    <button class="mobile-menu__close" id="menuClose" aria-label="Close menu">✕</button>
+    <a href="#">Shop</a>
+    <a href="#">About us</a>
+    <a href="#">Skin Quiz</a>
+    <a href="#">Ayurveda</a>
+    <a href="#">Contact</a>
+    <a href="#">Gift Cards</a>
+  </div>
+
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <!-- fetchpriority="high" asks the browser to load the hero photo first -->
+      <img class="hero__bg" src="assets/images/hero-model.webp" alt="Ciamor hero model" fetchpriority="high">
+      <div class="hero__overlay"></div>
+      <div class="hero__blend"></div>
+
+      <!-- Cream hotspot: hover reveals 5 feature labels (hidden on mobile) -->
+      <div class="cream-hotspot">
+        <img src="assets/images/cream-smear.png" alt="Cream texture" class="cream-hotspot__swatch">
+        <div class="cream-hotspot__feature cream-hotspot__feature--1">
+          <span class="cream-hotspot__line"></span>
+          <span class="cream-hotspot__label">Feature One</span>
+        </div>
+        <div class="cream-hotspot__feature cream-hotspot__feature--2">
+          <span class="cream-hotspot__line"></span>
+          <span class="cream-hotspot__label">Feature Two</span>
+        </div>
+        <div class="cream-hotspot__feature cream-hotspot__feature--3">
+          <span class="cream-hotspot__line"></span>
+          <span class="cream-hotspot__label">Feature Three</span>
+        </div>
+        <div class="cream-hotspot__feature cream-hotspot__feature--4">
+          <span class="cream-hotspot__line"></span>
+          <span class="cream-hotspot__label">Feature Four</span>
+        </div>
+        <div class="cream-hotspot__feature cream-hotspot__feature--5">
+          <span class="cream-hotspot__line"></span>
+          <span class="cream-hotspot__label">Feature Five</span>
+        </div>
+      </div>
+
+      <div class="hero__content">
+        <h1 class="hero__headline">Skin that speaks for itself</h1>
+        <p class="hero__subtext">
+          Great skin isn't accidental.<br>It's understood, nurtured, and chosen.<br>Start by understanding yours.
+        </p>
+        <a href="#" class="hero__cta">
+          Take the Skin Quiz <span class="hero__cta-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== OPTION A · HAIRLINE LEDGER ===== -->
+    <section class="trust-a" data-option-block aria-label="Why Ciamor">
+      <div class="container">
+        <ul class="trust-a__list">
+          <li>100% Ayurvedic</li>
+          <li class="sparkle" aria-hidden="true">✦</li>
+          <li>Dermatologist tested</li>
+          <li class="sparkle" aria-hidden="true">✦</li>
+          <li>No parabens</li>
+          <li class="sparkle" aria-hidden="true">✦</li>
+          <li>Cruelty free</li>
+          <li class="sparkle" aria-hidden="true">✦</li>
+          <li>Ships worldwide</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== OPTION B · FROSTED RIBBON ===== -->
+    <section class="trust-b" data-option-block aria-label="Why Ciamor">
+      <div class="container">
+        <ul class="trust-b__bar" role="list">
+          <li class="trust-b__item">
+            <svg class="trust-b__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>
+            <div><p class="trust-b__title">100% Ayurvedic</p><p class="trust-b__caption">Plant-led formulas</p></div>
+          </li>
+          <li class="trust-b__item">
+            <svg class="trust-b__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>
+            <div><p class="trust-b__title">Dermatologist tested</p><p class="trust-b__caption">No parabens · Cruelty free</p></div>
+          </li>
+          <li class="trust-b__item">
+            <svg class="trust-b__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.3 4.9 5.2.6-3.9 3.5 1.1 5.1L12 15.5 7.3 18.1l1.1-5.1-3.9-3.5 5.2-.6z"/></svg>
+            <div><p class="trust-b__title">Rated 4.8</p><p class="trust-b__caption">2,300+ verified reviews</p></div>
+          </li>
+          <li class="trust-b__item">
+            <svg class="trust-b__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg>
+            <div><p class="trust-b__title">Ships worldwide</p><p class="trust-b__caption">Free over $XX</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== OPTION C · WHISPER MARQUEE ===== -->
+    <section class="trust-c" data-option-block aria-label="Why Ciamor">
+      <div class="container">
+        <div class="trust-c__frame">
+          <div class="trust-c__marquee">
+            <div class="trust-c__track">
+              <ul class="trust-c__list">
+                <li>100% Ayurvedic</li>
+                <li>Dermatologist tested</li>
+                <li>No parabens</li>
+                <li>Cruelty free</li>
+                <li>2,300+ verified reviews</li>
+                <li>Ships worldwide</li>
+                <li>Free shipping over $XX</li>
+              </ul>
+              <ul class="trust-c__list" aria-hidden="true">
+                <li>100% Ayurvedic</li>
+                <li>Dermatologist tested</li>
+                <li>No parabens</li>
+                <li>Cruelty free</li>
+                <li>2,300+ verified reviews</li>
+                <li>Ships worldwide</li>
+                <li>Free shipping over $XX</li>
+              </ul>
+            </div>
+          </div>
+          <button class="trust-c__toggle" type="button" aria-pressed="false">
+            <span class="visually-hidden">Pause scrolling text</span>
+            <svg class="trust-c__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg class="trust-c__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OPTION D · EDITORIAL FIGURES =====
+         [CLIENT] every figure is a claim: verify 100%, 4.8 / 2,300+, and the 30-day returns policy -->
+    <section class="trust-d" data-option-block aria-label="Why Ciamor">
+      <div class="container">
+        <ul class="trust-d__grid">
+          <li class="trust-d__item">
+            <span class="trust-d__figure" aria-hidden="true"><span data-count="100">100</span>%</span>
+            <span class="trust-d__caption" aria-hidden="true">Ayurvedic ingredients</span>
+            <span class="visually-hidden">100% Ayurvedic ingredients</span>
+          </li>
+          <li class="trust-d__item">
+            <span class="trust-d__figure" aria-hidden="true"><span data-count="4.8">4.8</span><span class="sparkle">✦</span></span>
+            <span class="trust-d__caption" aria-hidden="true">From 2,300+ reviews</span>
+            <span class="visually-hidden">Rated 4.8 out of 5 from 2,300+ reviews</span>
+          </li>
+          <li class="trust-d__item">
+            <span class="trust-d__figure" aria-hidden="true"><span data-count="0">0</span></span>
+            <span class="trust-d__caption" aria-hidden="true">Parabens, ever</span>
+            <span class="visually-hidden">Zero parabens</span>
+          </li>
+          <li class="trust-d__item">
+            <span class="trust-d__figure" aria-hidden="true"><span data-count="30">30</span></span>
+            <span class="trust-d__caption" aria-hidden="true">Day easy returns</span>
+            <span class="visually-hidden">30-day easy returns</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= BESTSELLERS / SHOP ================= -->
+    <section class="section shop" id="shop" aria-labelledby="shop-title">
+      <div class="container">
+
+        <header class="shop__head">
+          <div>
+            <span class="eyebrow" data-reveal>Bestsellers</span>
+            <h2 class="section-title" id="shop-title" data-split>Our bestselling <em>rituals</em></h2>
+            <!-- [CLIENT] verify rating + review count -->
+            <p class="shop__rating" data-reveal><span class="stars" aria-hidden="true">★★★★★</span> 4.8 average · 2,300+ verified reviews</p>
+          </div>
+          <a href="#" class="btn btn--outline" data-reveal>Explore the shop <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </header>
+
+        <!-- Tabs: role="tablist" + arrow-key support in js/sections/shop.js.
+             "Shop by Dosha" tab removed: the dosha section below does that job. -->
+        <div class="shop__bar" data-reveal>
+          <div class="tabs" role="tablist" aria-label="Browse products">
+            <button class="tab" role="tab" id="tab-all" aria-controls="panel-all" aria-selected="true">All products</button>
+            <button class="tab" role="tab" id="tab-category" aria-controls="panel-category" aria-selected="false" tabindex="-1">By category</button>
+            <button class="tab" role="tab" id="tab-concern" aria-controls="panel-concern" aria-selected="false" tabindex="-1">By concern</button>
+          </div>
+        </div>
+
+        <!-- Panel 1: product carousel -->
+        <div class="tab-panel" role="tabpanel" id="panel-all" aria-labelledby="tab-all" data-carousel>
+          <div class="shop__arrows carousel-controls">
+            <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous products">←</button>
+            <button class="carousel-btn" type="button" data-carousel-next aria-label="Next products">→</button>
+          </div>
+
+          <!-- [CLIENT] product data: only "Hydrating Face Scrub" is real (it's on the jar label).
+               Names, prices, ratings and dosha tags below are placeholders. -->
+          <ul class="scroller products" data-carousel-track data-stagger="90">
+            <li class="product-card" data-reveal>
+              <div class="product-card__media">
+                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
+                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Hydrating Face Scrub jar" loading="lazy" width="900" height="972">
+                <a class="product-card__dosha" href="#doshas">Vata</a>
+                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save Hydrating Face Scrub to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <form class="product-card__quick" aria-label="Quick add Hydrating Face Scrub">
+                  <label><input type="radio" name="p1" value="subscribe"> Subscribe &amp; save 15%</label>
+                  <label><input type="radio" name="p1" value="once" checked> One-time purchase</label>
+                  <button class="btn btn--primary" type="submit">Add to bag</button>
+                </form>
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__name"><a href="#">Hydrating Face Scrub</a></h3>
+                <p class="product-card__price">$XX.XX</p>
+                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
+              </div>
+            </li>
+            <li class="product-card" data-reveal>
+              <div class="product-card__media">
+                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
+                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
+                <a class="product-card__dosha" href="#doshas">Pitta</a>
+                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <form class="product-card__quick" aria-label="Quick add product">
+                  <label><input type="radio" name="p2" value="subscribe"> Subscribe &amp; save 15%</label>
+                  <label><input type="radio" name="p2" value="once" checked> One-time purchase</label>
+                  <button class="btn btn--primary" type="submit">Add to bag</button>
+                </form>
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
+                <p class="product-card__price">$XX.XX</p>
+                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
+              </div>
+            </li>
+            <li class="product-card" data-reveal>
+              <div class="product-card__media">
+                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
+                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
+                <a class="product-card__dosha" href="#doshas">Kapha</a>
+                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <form class="product-card__quick" aria-label="Quick add product">
+                  <label><input type="radio" name="p3" value="subscribe"> Subscribe &amp; save 15%</label>
+                  <label><input type="radio" name="p3" value="once" checked> One-time purchase</label>
+                  <button class="btn btn--primary" type="submit">Add to bag</button>
+                </form>
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
+                <p class="product-card__price">$XX.XX</p>
+                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
+              </div>
+            </li>
+            <li class="product-card" data-reveal>
+              <div class="product-card__media">
+                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
+                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
+                <a class="product-card__dosha" href="#doshas">Vata</a>
+                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <form class="product-card__quick" aria-label="Quick add product">
+                  <label><input type="radio" name="p4" value="subscribe"> Subscribe &amp; save 15%</label>
+                  <label><input type="radio" name="p4" value="once" checked> One-time purchase</label>
+                  <button class="btn btn--primary" type="submit">Add to bag</button>
+                </form>
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
+                <p class="product-card__price">$XX.XX</p>
+                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
+              </div>
+            </li>
+            <li class="product-card" data-reveal>
+              <div class="product-card__media">
+                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
+                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
+                <a class="product-card__dosha" href="#doshas">Pitta</a>
+                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <form class="product-card__quick" aria-label="Quick add product">
+                  <label><input type="radio" name="p5" value="subscribe"> Subscribe &amp; save 15%</label>
+                  <label><input type="radio" name="p5" value="once" checked> One-time purchase</label>
+                  <button class="btn btn--primary" type="submit">Add to bag</button>
+                </form>
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
+                <p class="product-card__price">$XX.XX</p>
+                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
+              </div>
+            </li>
+            <li class="product-card" data-reveal>
+              <div class="product-card__media">
+                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
+                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
+                <a class="product-card__dosha" href="#doshas">Kapha</a>
+                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+                <form class="product-card__quick" aria-label="Quick add product">
+                  <label><input type="radio" name="p6" value="subscribe"> Subscribe &amp; save 15%</label>
+                  <label><input type="radio" name="p6" value="once" checked> One-time purchase</label>
+                  <button class="btn btn--primary" type="submit">Add to bag</button>
+                </form>
+              </div>
+              <div class="product-card__info">
+                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
+                <p class="product-card__price">$XX.XX</p>
+                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
+              </div>
+            </li>
+          </ul>
+          <div class="carousel-dots" data-carousel-dots></div>
+        </div>
+
+        <!-- Panel 2: categories. [CLIENT] category photography needed -->
+        <div class="tab-panel" role="tabpanel" id="panel-category" aria-labelledby="tab-category" hidden>
+          <ul class="categories">
+            <li><a class="category-card" href="#"><img src="assets/images/home/ingredient-aloe.webp" alt="" loading="lazy"><span class="glass-pill">Cleansers</span></a></li>
+            <li><a class="category-card" href="#"><img src="assets/images/home/product-podium.webp" alt="" loading="lazy"><span class="glass-pill">Scrubs</span></a></li>
+            <li><a class="category-card" href="#"><img src="assets/images/home/ingredient-turmeric.webp" alt="" loading="lazy"><span class="glass-pill">Masks</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Panel 3: concerns. Plain-language problems, no dosha jargon needed -->
+        <div class="tab-panel" role="tabpanel" id="panel-concern" aria-labelledby="tab-concern" hidden>
+          <p class="concerns__title">What's your skin telling you?</p>
+          <ul class="concerns">
+            <li><a href="#">Dryness &amp; tightness</a></li>
+            <li><a href="#">Redness &amp; sensitivity</a></li>
+            <li><a href="#">Breakouts</a></li>
+            <li><a href="#">Excess oil</a></li>
+            <li><a href="#">Dullness</a></li>
+            <li><a href="#">Uneven tone</a></li>
+            <li><a href="#">Fine lines</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- Preview switcher -->
+  <nav class="option-switch" aria-label="Trust strip options">
+    <span>Trust strip</span>
+    <button type="button" data-option="a">A · Ledger</button>
+    <button type="button" data-option="b">B · Glass</button>
+    <button type="button" data-option="c">C · Whisper</button>
+    <button type="button" data-option="d">D · Figures</button>
+  </nav>
+
+  <script src="js/sections/nav.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/sections/shop.js"></script>
+  <script src="previews/trust-options.js"></script>
+</body>
+</html>
