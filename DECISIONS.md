@@ -20,6 +20,19 @@ Where a question was still open, I used my earlier recommendation, marked **(def
 
 ---
 
+## Trust strip + hero edge ✅ (Dec 2026, Zoya)
+
+| Decision | Why |
+|---|---|
+| Trust strip = **option C "whisper marquee"** (of 4 shown in `previews/trust-strip.html`) | Keeps the motion but loses the weight: ~22px italic serif instead of 44px, muted, 70s loop, hairlines that stop at the content edge, pause button built into the line. |
+| **Hero bottom fade removed: sharp edge** | Zoya: the blurry beige fade looked muddy. A clean photo edge is more editorial. (`.hero__bg`/`.hero__overlay` masks and `.hero__blend` deleted.) |
+| **Announcement bar + hero = exactly one screen** | `height: calc(100svh - var(--announce-h))`. The photo's edge lands on the fold at every size (checked 1920×1080, 1440×900, 1280×720, iPad, iPhone 13, iPhone SE). `svh` stops it jumping when phone toolbars hide. Min height 480px. |
+| New token `--announce-h: 40px` | The hero maths and the announcement bar share one number. |
+| Nav fixes found while testing | Phones: nav sat at `top: 0` and hid the announcement bar → now sits under it. Tablets: `top: 28px` covered it too → `36px` like desktop. Hamburger now kicks in at **960px** (was 767px): at iPad width the six links ran into the logo. |
+| ⚠️ Still from the reference, not changed | On phones the cart/search/account icons are hidden (only the hamburger shows). For a shop, the **cart icon should stay visible on mobile**. Recommend fixing in the nav pass. |
+
+---
+
 ## Full homepage v1: one pass from the Figma ✅ (built Dec 2026, awaiting review)
 
 Source: Figma `Ciamor` file, frame `83:54` (1440 × 12158). Its **design system** was used, not copied pixel-for-pixel, as Zoya asked.

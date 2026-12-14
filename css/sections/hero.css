@@ -1,17 +1,24 @@
 /* ==========================================================================
-   HERO + CREAM HOTSPOT: ported from reference, visually unchanged
+   HERO + CREAM HOTSPOT: ported from reference
+   Dec 2026 (Zoya): bottom fade removed for a sharp edge, and the hero now
+   fills exactly one screen together with the announcement bar.
    ========================================================================== */
 
 .hero {
   position: relative;
   width: 100%;
-  height: 100vh;
-  min-height: 600px;
+  /* Announcement bar + hero = exactly one screen, so the hero's sharp bottom
+     edge lands on the fold. svh = "small viewport height": on phones it
+     ignores the browser toolbar, so nothing jumps when it hides/shows.
+     The 100vh line is a fallback for older browsers. */
+  height: calc(100vh - var(--announce-h));
+  height: calc(100svh - var(--announce-h));
+  min-height: 480px;   /* below this (landscape phones) the hero scrolls instead of squashing */
   overflow: hidden;
   background-color: var(--color-bg-primary);
 }
 
-/* Full-bleed photo. The mask fades the bottom 18% into the page colour. */
+/* Full-bleed photo, sharp edge (the old bottom fade was removed) */
 .hero__bg {
   position: absolute;
   inset: 0;
@@ -21,8 +28,6 @@
   object-position: 38% center;
   transform: scale(1.08);
   transform-origin: center;
-  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
-          mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
 }
 
 /* Gradient overlay: left clear, right darkened for text legibility */
@@ -35,20 +40,8 @@
     rgba(var(--color-shade-rgb), 0.22) 45%,
     rgba(var(--color-shade-rgb), 0.42) 100%
   );
-  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
-          mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
 }
 
-.hero__blend {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 60px;
-  background: linear-gradient(to bottom, transparent 40%, var(--color-bg-primary) 100%);
-  z-index: 2;
-  pointer-events: none;
-}
 
 /* Text block, bottom-left */
 .hero__content {

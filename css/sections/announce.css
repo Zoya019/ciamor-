@@ -32,7 +32,7 @@
 
 /* Keep the bar exactly as tall as in the reference (40px), so the navbar
    and hero sit at the same position as Zoya's original. */
-.announce-bar { min-height: 40px; }
+.announce-bar { min-height: var(--announce-h); }
 .announce-bar__text { white-space: nowrap; }
 @media (max-width: 480px) {
   .announce-bar__lead { display: none; }   /* phones: just the link, on one line */

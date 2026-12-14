@@ -92,6 +92,7 @@
   --section-pad: clamp(72px, 9vw, 140px);   /* vertical padding of every section */
   --gutter:      clamp(20px, 4vw, 56px);    /* side padding: hero text sits at 4% / 56px */
   --container:   1320px;
+  --announce-h:  40px;                      /* announcement bar height (locked in announce.css) */
 
   /* ---- Shape ---- */
   --radius-none:  0;       /* buttons, images: Zoya's sharp edges */

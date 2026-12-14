@@ -105,7 +105,6 @@
       <!-- fetchpriority="high" asks the browser to load the hero photo first -->
       <img class="hero__bg" src="assets/images/hero-model.webp" alt="Ciamor hero model" fetchpriority="high">
       <div class="hero__overlay"></div>
-      <div class="hero__blend"></div>
 
       <!-- Cream hotspot: hover reveals 5 feature labels (hidden on mobile) -->
       <div class="cream-hotspot">
@@ -148,34 +147,38 @@
          loop is seamless; screen readers skip it (aria-hidden).
          ⚠ [CLIENT] every claim here must be verified (see DECISIONS.md). -->
     <section class="trust" aria-label="Why Ciamor">
-      <div class="trust__marquee">
-        <div class="trust__track">
-          <ul class="trust__list">
-            <li>100% Ayurvedic</li>
-            <li>Dermatologist Tested</li>
-            <li>No Parabens</li>
-            <li>Cruelty Free</li>
-            <li>2,300+ Verified Reviews</li>
-            <li>Ships Internationally</li>
-            <li>Free Shipping Above $XX</li>
-          </ul>
-          <ul class="trust__list" aria-hidden="true">
-            <li>100% Ayurvedic</li>
-            <li>Dermatologist Tested</li>
-            <li>No Parabens</li>
-            <li>Cruelty Free</li>
-            <li>2,300+ Verified Reviews</li>
-            <li>Ships Internationally</li>
-            <li>Free Shipping Above $XX</li>
-          </ul>
+      <div class="container">
+        <div class="trust__frame">
+          <div class="trust__marquee">
+            <div class="trust__track">
+              <ul class="trust__list">
+                <li>100% Ayurvedic</li>
+                <li>Dermatologist tested</li>
+                <li>No parabens</li>
+                <li>Cruelty free</li>
+                <li>2,300+ verified reviews</li>
+                <li>Ships worldwide</li>
+                <li>Free shipping over $XX</li>
+              </ul>
+              <ul class="trust__list" aria-hidden="true">
+                <li>100% Ayurvedic</li>
+                <li>Dermatologist tested</li>
+                <li>No parabens</li>
+                <li>Cruelty free</li>
+                <li>2,300+ verified reviews</li>
+                <li>Ships worldwide</li>
+                <li>Free shipping over $XX</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Pause control: anything that moves for more than 5s needs one (WCAG 2.2.2) -->
+          <button class="trust__toggle" type="button" aria-pressed="false">
+            <span class="visually-hidden">Pause scrolling text</span>
+            <svg class="trust__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg class="trust__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+          </button>
         </div>
       </div>
-      <!-- Pause control: anything that moves for more than 5s needs one (WCAG 2.2.2) -->
-      <button class="trust__toggle" type="button" aria-pressed="false">
-        <span class="visually-hidden">Pause scrolling text</span>
-        <svg class="trust__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-        <svg class="trust__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
-      </button>
     </section>
 
 

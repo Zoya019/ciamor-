@@ -163,20 +163,25 @@
 
 /* ---- TABLET: 768px – 1024px ---- */
 @media (max-width: 1024px) {
-  .navbar { padding: 0 24px; height: 72px; top: 28px; }
+  .navbar { padding: 0 24px; height: 72px; top: 36px;   /* was 28px: it covered the announcement bar on tablets + phones */ }
   .nav-links { gap: 20px; }
   .nav-links a { font-size: 14px; }
+}
+
+/* ---- HAMBURGER from 960px down ----
+   (was 767px: at iPad width the six links ran into the logo and icons) */
+@media (max-width: 960px) {
+  .nav-links { display: none; }
+  .nav-icons { display: none; }
+  .nav-hamburger { display: flex; }
 }
 
 /* ---- MOBILE: ≤ 767px ---- */
 @media (max-width: 767px) {
   .navbar {
-    top: 0;
+    top: var(--announce-h);   /* was 0: the nav hid the announcement bar on phones */
     padding: 0 18px;
     height: 60px;
     position: absolute;
   }
-  .nav-links { display: none; }
-  .nav-icons { display: none; }
-  .nav-hamburger { display: flex; }
 }
