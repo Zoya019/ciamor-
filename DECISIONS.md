@@ -20,9 +20,9 @@ Where a question was still open, I used my earlier recommendation, marked **(def
 
 ---
 
-## Hero spacing tightened + trust strip goes dark ✅ (Dec 2026, Zoya: "too spacious")
+## Hero spacing tightened + trust strip darkened ✅ (Dec 2026, Zoya: "too spacious")
 - **Hero copy rhythm** (desktop): label→headline 12px, headline→line 16px, line→buttons 24px, button↔link 24px (was 16/24/32/32). Phones a step tighter. The copy now reads as one block instead of four floating pieces.
-- **Trust strip is a dark band** (`--color-ink` #2B2118) with cream italic text and the gold ✦: it continues the hero's dark bottom edge instead of switching back to beige straight away. The hairlines are gone; the band itself is the frame.
+- **Trust strip: text and hairlines darkened** (Zoya clarified: not the background). Text is now full deep brown `--color-text-primary` (was the 72% faded secondary); hairlines use new token `--color-line-strong` (brown at 45%, was 18%). Background stays page beige. (A dark-band version was briefly live and reverted.)
 - **Pause button removed** (Zoya's call). It still loops automatically, pauses on hover, and reduced-motion users get a still list. ⚠️ Honest note: WCAG 2.2.2 asks for a pause control on anything that moves for more than 5s, and touch / keyboard users can't hover. The slow speed and reduced-motion fallback lower the risk, but it isn't strictly compliant. `js/sections/trust.js` deleted.
 
 ## Hero: one-line subtext + cream hint + hotspot on phones ✅ (Dec 2026, Zoya)

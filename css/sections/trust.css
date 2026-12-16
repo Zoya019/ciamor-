@@ -1,19 +1,21 @@
 /* ==========================================================================
-   TRUST BAR: "whisper marquee" on a dark band (Dec 2026)
-   One light line of italic serif that loops on its own, forever. Deep
-   brown band so it reads as the hero's closing line, not a separate strip.
+   TRUST BAR: "whisper marquee" (Dec 2026)
+   One line of italic serif that loops on its own, forever, between two
+   hairlines, on the page beige. Text and lines in the deep brown.
    No pause button (Zoya's call): it pauses on hover, and reduced-motion
    users get a still list instead.
    ========================================================================== */
 .trust {
-  background: var(--color-ink);       /* deepest brown: continues the hero's dark bottom */
-  padding-block: var(--space-2);
+  background: var(--color-bg-primary);
+  padding-block: var(--space-5) var(--space-4);
 }
 
 .trust__frame {
   display: flex;
   align-items: center;
   padding-block: var(--space-4);
+  border-top: 1px solid var(--color-line-strong);
+  border-bottom: 1px solid var(--color-line-strong);
 }
 
 /* Fade both ends so items drift in and out instead of being chopped */
@@ -40,7 +42,7 @@
   font-family: var(--font-display);
   font-style: italic;
   font-size: var(--text-accent);      /* 17px phone → 22px desktop */
-  color: rgba(var(--color-white-rgb), 0.82);   /* cream on ink: ~12:1 contrast */
+  color: var(--color-text-primary);   /* deep brown, full strength (was the faded secondary) */
 }
 /* Separator = the gold four-point sparkle from the logo */
 .trust__list li::after {
@@ -58,7 +60,7 @@
 
 /* Phones: a touch tighter */
 @media (max-width: 600px) {
-  .trust { padding-block: var(--space-1); }
+  .trust { padding-block: var(--space-4) var(--space-2); }
   .trust__frame { padding-block: var(--space-3); }
 }
 

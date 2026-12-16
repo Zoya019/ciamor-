@@ -59,6 +59,7 @@
   --color-ink:        #2B2118;   /* deepest brown: dark bands, footer glass text shadow */
   --color-accent-dark:#4A3324;   /* button hover on light backgrounds */
   --color-line:       rgba(88, 63, 48, 0.18);   /* hairlines, dividers, tab rails */
+  --color-line-strong: rgba(88, 63, 48, 0.45);  /* darker hairline: trust strip */
   --color-ink-rgb:    43, 33, 24;
   --color-story-wash-rgb: 201, 166, 130;   /* sampled from the story photo's tan backdrop */
 
