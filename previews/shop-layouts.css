@@ -1,0 +1,288 @@
+/* ==========================================================================
+   PREVIEW: 4 layouts for the Bestsellers / Shop section
+   Only one option shows at a time: html[data-option="a"] etc.
+   The product card (.pc) is shared by all four, so the comparison is
+   about the LAYOUT, not the card. The card itself is also a proposal:
+   simpler than the current one (see the notes at the bottom of this file).
+   ========================================================================== */
+
+.sl { display: none; }
+html[data-option="a"] .sl--a,
+html[data-option="b"] .sl--b,
+html[data-option="c"] .sl--c,
+html[data-option="d"] .sl--d { display: block; }
+
+.sl-note {
+  padding: var(--space-3) var(--gutter);
+  font-size: var(--text-fine);
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* ---- Shared section head: title left, "Shop all" right ---- */
+.sl-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.sl-head .section-lead { max-width: 46ch; }
+.sl-rating { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-secondary); }
+.sl-all { white-space: nowrap; }
+
+/* ==========================================================================
+   SHARED PRODUCT CARD (.pc)
+   - Image on flat cream, no AI podium photo.
+   - Add to bag ALWAYS visible (hover-only buttons don't exist on phones).
+   - One line of benefit + dosha tag: the card teaches as it sells.
+   ========================================================================== */
+.pc { position: relative; display: flex; flex-direction: column; list-style: none; }
+
+.pc__media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+}
+/* Soft oval "ground" shadow so the jar sits on something */
+.pc__media::after {
+  content: '';
+  position: absolute;
+  left: 50%; bottom: 20%;
+  width: 46%; height: 6%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(rgba(var(--color-ink-rgb), 0.22), transparent 70%);
+  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow);
+}
+.pc__media img {
+  position: relative;
+  z-index: 1;
+  width: 56%;
+  height: auto;
+  transform: translateY(4%);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.pc:hover .pc__media img { transform: translateY(-1%) rotate(-2deg); }
+.pc:hover .pc__media::after { transform: translateX(-50%) scale(0.85); opacity: 0.7; }
+
+.pc__wish {
+  position: absolute; top: 10px; right: 10px; z-index: 2;
+  width: 40px; height: 40px;
+  border: 0; border-radius: 50%;
+  background: transparent;
+  display: grid; place-items: center;
+  cursor: pointer;
+}
+.pc__wish svg { width: 18px; height: 18px; fill: none; stroke: var(--color-text-primary); stroke-width: 1.5; transition: fill var(--dur-fast); }
+.pc__wish[aria-pressed="true"] svg { fill: var(--color-accent); stroke: var(--color-accent); }
+
+.pc__info { flex: 1; padding-top: var(--space-4); }
+.pc__dosha {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.pc__dosha::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* Each dosha has its own dot colour (earthy, from the dosha photos) */
+.pc__dosha--vata::before  { background: var(--color-vata); }
+.pc__dosha--pitta::before { background: var(--color-pitta); }
+.pc__dosha--kapha::before { background: var(--color-kapha); }
+
+.pc__name {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-accent);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+}
+.pc__name a { color: var(--color-text-primary); text-decoration: none; }
+.pc__name a::after { content: ''; position: absolute; inset: 0; }   /* whole card clickable */
+.pc__name a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.pc__benefit { margin-top: var(--space-1); font-size: var(--text-ui); color: var(--color-text-secondary); }
+.pc__meta { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-text-primary); }
+.pc__size { color: var(--color-text-secondary); }
+.pc__rating { float: right; color: var(--color-text-secondary); }
+
+/* Add to bag: quiet outline, fills on hover. Sits above the card link. */
+.pc__add {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 44px;
+  margin-top: var(--space-4);
+  padding: 0 var(--space-4);
+  background: transparent;
+  border: 1px solid var(--color-line-strong);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-cta);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+.pc__add:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); }
+
+/* ==========================================================================
+   A · FEATURE + GRID
+   ========================================================================== */
+.a-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+.a-feature { position: relative; min-height: 560px; overflow: hidden; color: var(--color-white); }
+.a-feature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.a-feature:hover img { transform: scale(1.04); }
+.a-feature::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, rgba(var(--color-shade-rgb), 0.72), rgba(var(--color-shade-rgb), 0) 60%);
+}
+.a-feature__body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: clamp(24px, 3vw, 40px); }
+.a-feature__tag { font-size: var(--text-xs); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+.a-feature__name { margin-top: var(--space-2); font-family: var(--font-display); font-size: var(--text-h3); font-weight: 400; }
+.a-feature__line { margin-top: var(--space-2); font-size: var(--text-ui); opacity: 0.88; }
+.a-feature__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-5); font-size: var(--text-sm); }
+.a-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-5); list-style: none; }
+.a-grid .pc__add { margin-top: var(--space-3); }
+.a-concerns {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5);
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+  font-size: var(--text-ui);
+}
+.a-concerns span { font-size: var(--text-xs); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-text-secondary); margin-right: var(--space-3); }
+.a-concerns a { color: var(--color-text-primary); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color var(--dur-fast); }
+.a-concerns a:hover { border-color: currentColor; }
+
+@media (max-width: 900px) {
+  .a-layout { grid-template-columns: 1fr; }
+  .a-feature { min-height: 440px; }
+}
+
+/* ==========================================================================
+   B · SHOP BY CONCERN (chips filter the grid in place)
+   ========================================================================== */
+.b-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.b-chip {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 10px 20px;
+  border: 1px solid var(--color-line-strong);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: var(--text-ui);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+.b-chip small { font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-secondary); transition: color var(--dur-fast); }
+.b-chip:hover { border-color: var(--color-accent); }
+.b-chip[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); }
+.b-chip[aria-pressed="true"] small { color: rgba(var(--color-white-rgb), 0.75); }
+.b-status { margin: var(--space-5) 0 var(--space-4); font-size: var(--text-fine); color: var(--color-text-secondary); }
+.b-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-7) var(--space-5); list-style: none; }
+/* 3 across = wider cards, so a square image keeps them from getting too tall */
+.b-grid .pc__media, .c-steps .pc__media { aspect-ratio: 1 / 1; }
+.b-grid .pc { animation: b-in var(--dur-base) var(--ease-out); }
+.b-grid .pc[hidden] { display: none; }
+@keyframes b-in { from { opacity: 0; transform: translateY(10px); } }
+.b-quiz { margin-top: clamp(40px, 5vw, 64px); text-align: center; font-size: var(--text-ui); color: var(--color-text-secondary); }
+
+@media (max-width: 767px) {
+  /* chips scroll sideways in one row on phones instead of stacking 3 rows deep */
+  .b-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .b-chip { flex-shrink: 0; }
+  .b-grid { grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-3); }
+}
+
+/* ==========================================================================
+   C · RITUAL BY DOSHA (3 numbered steps + "add the whole ritual")
+   ========================================================================== */
+.c-segs { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--color-line); margin-bottom: clamp(32px, 4vw, 48px); }
+.c-seg {
+  position: relative;
+  display: flex; align-items: baseline; gap: var(--space-3);
+  padding: 0 0 var(--space-4);
+  border: 0; background: none;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  text-align: left;
+}
+.c-seg small { font-family: var(--font-body); font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; }
+.c-seg::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out); }
+.c-seg[aria-selected="true"] { color: var(--color-text-primary); }
+.c-seg[aria-selected="true"]::after { transform: scaleX(1); }
+
+.c-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); list-style: none; counter-reset: step; }
+.c-panel:not([hidden]) .pc { animation: b-in var(--dur-base) var(--ease-out) backwards; }
+.c-panel .pc:nth-child(2) { animation-delay: 80ms; }
+.c-panel .pc:nth-child(3) { animation-delay: 160ms; }
+.pc__step { display: flex; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-2); font-size: var(--text-xs); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-text-primary); }
+.pc__step em { font-family: var(--font-display); font-size: var(--text-numeral); letter-spacing: 0; text-transform: none; }
+.c-panel .pc__dosha { display: none; }   /* the tab already says which dosha */
+.c-set {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap;
+  margin-top: clamp(32px, 4vw, 48px);
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-bg-alt);
+  font-size: var(--text-ui);
+}
+.c-set s { color: var(--color-text-secondary); }
+
+@media (max-width: 767px) {
+  .c-seg { flex-direction: column; gap: 2px; font-size: var(--text-accent); }
+  .c-steps { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .c-steps > * { scroll-snap-align: start; }
+  .c-set { padding: var(--space-5); }
+  .c-set .btn { width: 100%; justify-content: center; }
+}
+
+/* ==========================================================================
+   D · QUIET GRID (Aesop-style restraint: 4 products, no tabs, no carousel)
+   ========================================================================== */
+.d-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); list-style: none; }
+.d-cats {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) clamp(20px, 3vw, 48px);
+  margin-top: clamp(48px, 6vw, 80px);
+  padding-block: var(--space-5);
+  border-block: 1px solid var(--color-line);
+}
+.d-cats a { font-family: var(--font-display); font-size: var(--text-accent); color: var(--color-text-primary); text-decoration: none; }
+.d-cats a:hover { font-style: italic; }
+.d-cats sup { font-family: var(--font-body); font-size: var(--text-xs); color: var(--color-text-secondary); }
+@media (max-width: 1023px) { .d-grid { grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-3); } }
+
+/* Phones: 2-up cards need a slimmer card */
+@media (max-width: 767px) {
+  .pc__benefit { display: none; }
+  .pc__rating { float: none; display: block; margin-top: 2px; }
+  .pc__add { padding: 0 var(--space-3); }
+}
+
+/* ---- Option switcher (same as the other preview pages) ---- */
+.option-switch {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+  z-index: 500;
+  display: flex; gap: 4px; align-items: center;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(var(--color-ink-rgb), 0.88);
+  box-shadow: var(--shadow-float);
+  max-width: calc(100% - 24px);
+  overflow-x: auto;
+}
+.option-switch span { padding-inline: 12px 6px; font-size: var(--text-xs); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(var(--color-white-rgb), 0.7); white-space: nowrap; }
+.option-switch button { padding: 8px 14px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-white); font-family: var(--font-body); font-size: var(--text-sm); cursor: pointer; white-space: nowrap; }
+.option-switch button[aria-pressed="true"] { background: var(--color-white); color: var(--color-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pc__media img, .pc__media::after, .a-feature img { transition: none; }
+  .b-grid .pc, .c-panel .pc { animation: none; }
+}

@@ -60,6 +60,10 @@
   --color-accent-dark:#4A3324;   /* button hover on light backgrounds */
   --color-line:       rgba(88, 63, 48, 0.18);   /* hairlines, dividers, tab rails */
   --color-line-strong: rgba(88, 63, 48, 0.45);  /* darker hairline: trust strip */
+  /* Dosha marker dots (product cards). Earthy, sampled from the dosha photos */
+  --color-vata:  #A9A08F;   /* stone / air */
+  --color-pitta: #B8754F;   /* terracotta / fire */
+  --color-kapha: #7D8455;   /* moss / earth */
   --color-ink-rgb:    43, 33, 24;
   --color-story-wash-rgb: 201, 166, 130;   /* sampled from the story photo's tan backdrop */
 
