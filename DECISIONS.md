@@ -20,6 +20,11 @@ Where a question was still open, I used my earlier recommendation, marked **(def
 
 ---
 
+## Hero spacing tightened + trust strip goes dark ✅ (Dec 2026, Zoya: "too spacious")
+- **Hero copy rhythm** (desktop): label→headline 12px, headline→line 16px, line→buttons 24px, button↔link 24px (was 16/24/32/32). Phones a step tighter. The copy now reads as one block instead of four floating pieces.
+- **Trust strip is a dark band** (`--color-ink` #2B2118) with cream italic text and the gold ✦: it continues the hero's dark bottom edge instead of switching back to beige straight away. The hairlines are gone; the band itself is the frame.
+- **Pause button removed** (Zoya's call). It still loops automatically, pauses on hover, and reduced-motion users get a still list. ⚠️ Honest note: WCAG 2.2.2 asks for a pause control on anything that moves for more than 5s, and touch / keyboard users can't hover. The slow speed and reduced-motion fallback lower the risk, but it isn't strictly compliant. `js/sections/trust.js` deleted.
+
 ## Hero: one-line subtext + cream hint + hotspot on phones ✅ (Dec 2026, Zoya)
 - **Subtext is one line:** "Find your dosha, then the ritual your skin is asking for." It replaces Zoya's three-line copy (at her request) and names the site's aim: quiz first, then the ritual.
 - **Hint next to the cream:** "Hover the cream" on mouse screens, "Tap the cream" on touch screens. Fades in after the hero copy, disappears for good once the swatch has been opened, so it never nags.

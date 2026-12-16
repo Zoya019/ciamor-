@@ -63,7 +63,7 @@
    before they read the poetic headline */
 .hero__eyebrow {
   display: block;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);       /* 12px: label belongs to the headline */
   font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: 500;
@@ -79,14 +79,14 @@
   line-height: 1.02;
   letter-spacing: -0.005em;
   color: var(--color-white);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--space-4);       /* 16px: headline + line read as one block */
   text-shadow: 0 1px 16px rgba(var(--color-shade-rgb), 0.18);
 }
 .hero__headline em { font-style: italic; }   /* same italic accent as every section title */
 
 .hero__subtext {
   text-wrap: pretty;             /* if it must wrap (phones), no lonely last word */
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);       /* 24px: a clear step to the actions, not a gap */
   font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: 400;
@@ -99,7 +99,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4) var(--space-6);
+  gap: var(--space-3) var(--space-5);  /* 24px between the button and the link */
 }
 
 /* Primary CTA: solid brown, turns to outline on hover (Zoya's original behaviour) */
@@ -179,10 +179,10 @@
       rgba(var(--color-shade-rgb), 0) 65%);
   }
   .hero__content { bottom: clamp(28px, 6vh, 48px); }
-  .hero__eyebrow { margin-bottom: var(--space-3); }
-  .hero__headline { margin-bottom: var(--space-4); }
-  .hero__subtext { font-size: var(--text-ui); margin-bottom: var(--space-5); }
-  .hero__actions { gap: var(--space-2) var(--space-5); }
+  .hero__eyebrow { margin-bottom: var(--space-2); }
+  .hero__headline { margin-bottom: var(--space-3); }
+  .hero__subtext { font-size: var(--text-ui); margin-bottom: var(--space-4); }
+  .hero__actions { gap: var(--space-2) var(--space-4); }
 }
 
 /* Portrait tablets: slide the crop so her cheek, and the hotspot, stay in frame */
