@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- PREVIEW PAGE: 4 hero layout options. Not part of the live homepage. -->
+  <base href="../">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Hero layouts · Ciamor preview</title>
+
+  <!-- Fonts. preconnect opens the connection to Google early so text appears sooner -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 600 weights added for card titles + product names (hero only uses 400/500) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tells the CSS "JavaScript is running", so scroll-reveal animations may
+       start hidden. Without JS, nothing is ever hidden. -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Order matters: tokens → base → shared components → one file per section -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections/announce.css">
+  <link rel="stylesheet" href="css/sections/nav.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/trust.css">
+  <link rel="stylesheet" href="css/sections/shop.css">
+  <link rel="stylesheet" href="css/sections/dosha.css">
+  <link rel="stylesheet" href="css/sections/quiz.css">
+  <link rel="stylesheet" href="css/sections/reviews.css">
+  <link rel="stylesheet" href="css/sections/ingredients.css">
+  <link rel="stylesheet" href="css/sections/story.css">
+  <link rel="stylesheet" href="css/sections/footer.css">
+  <link rel="stylesheet" href="previews/hero-layouts.css">
+</head>
+<body>
+
+  <!-- ================= ANNOUNCEMENT BAR ================= -->
+  <!-- [CLIENT: confirm announcement copy]. Was empty in the reference. -->
+  <div class="announce-bar">
+    <p class="announce-bar__text"><span class="announce-bar__lead">Not sure where to start? </span><a href="#quiz">Find your dosha with the Skin Quiz</a></p>
+  </div>
+
+
+  <!-- ================= NAVBAR (sits on top of the hero) ================= -->
+  <nav class="navbar" aria-label="Main">
+
+    <!-- Official logo (vector, includes the tagline). The alt text names the link for screen readers. -->
+    <a href="#" class="nav-logo">
+      <img class="nav-logo__img" src="assets/images/logo.svg" alt="Ciamor: Just Nature, Nothing Else. Home" width="175" height="64">
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">About us</a></li>
+      <li><a href="#">Skin Quiz</a></li>
+      <li><a href="#">Ayurveda</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Gift Cards</a></li>
+    </ul>
+
+    <!-- aria-expanded tells screen readers whether the menu is open (JS updates it) -->
+    <button class="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-icons">
+      <button class="nav-icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="16.5" y1="16.5" x2="22" y2="22"/>
+        </svg>
+      </button>
+      <button class="nav-icon-btn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"/>
+          <circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 001.98 1.61h9.72a2 2 0 001.98-1.61L23 6H6"/>
+        </svg>
+      </button>
+      <button class="nav-icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ================= MOBILE MENU ================= -->
+  <div class="mobile-menu" id="mobileMenu" aria-label="Menu">
+    <button class="mobile-menu__close" id="menuClose" aria-label="Close menu">✕</button>
+    <a href="#">Shop</a>
+    <a href="#">About us</a>
+    <a href="#">Skin Quiz</a>
+    <a href="#">Ayurveda</a>
+    <a href="#">Contact</a>
+    <a href="#">Gift Cards</a>
+  </div>
+
+
+  <main>
+
+    <!-- ===== OPTION A · SPLIT EDITORIAL ===== -->
+    <section class="hero-a" data-option-block aria-label="Hero, option A">
+      <div class="hx">
+        <div class="hero-a__text">
+          <span class="hx-eyebrow">Ayurvedic skincare</span>
+          <h1 class="hx-title">Skin that speaks <em>for itself</em></h1>
+          <p class="hx-lead">Great skin isn't accidental. It's understood, nurtured, and chosen. Start by understanding yours.</p>
+          <div class="hx-actions"><a href="#quiz" class="hero__cta">Take the Skin Quiz <span class="hero__cta-arrow" aria-hidden="true">↗</span></a> <a href="#shop" class="hx-link">Shop bestsellers</a></div>
+          <p class="hero-a__foot">Vata · Pitta · Kapha: which one are you?</p>
+        </div>
+        <div class="hero-a__photo" data-hotspot-scope>
+          <img class="hx-photo" data-hotspot-photo src="assets/images/hero-model.webp" alt="Close-up of a woman with clear, glowing skin" fetchpriority="high">
+          <!-- Cream hotspot, pinned to her cheek (point 0.618 / 0.443 of the photo) by js/hotspot-anchor.js -->
+          <div class="cream-hotspot" data-anchor="0.618 0.443">
+            <img src="assets/images/cream-smear.png" alt="Cream texture" class="cream-hotspot__swatch">
+            <div class="cream-hotspot__feature cream-hotspot__feature--1">
+              <span class="cream-hotspot__line"></span>
+              <span class="cream-hotspot__label">Feature One</span>
+            </div>
+            <div class="cream-hotspot__feature cream-hotspot__feature--2">
+              <span class="cream-hotspot__line"></span>
+              <span class="cream-hotspot__label">Feature Two</span>
+            </div>
+            <div class="cream-hotspot__feature cream-hotspot__feature--3">
+              <span class="cream-hotspot__line"></span>
+              <span class="cream-hotspot__label">Feature Three</span>
+            </div>
+            <div class="cream-hotspot__feature cream-hotspot__feature--4">
+              <span class="cream-hotspot__line"></span>
+              <span class="cream-hotspot__label">Feature Four</span>
+            </div>
+            <div class="cream-hotspot__feature cream-hotspot__feature--5">
+              <span class="cream-hotspot__line"></span>
+              <span class="cream-hotspot__label">Feature Five</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OPTION B · BASELINE BAR ===== -->
+    <section class="hero-b" data-option-block aria-label="Hero, option B">
+      <div class="hx" data-hotspot-scope>
+        <img class="hx-photo" data-hotspot-photo src="assets/images/hero-model.webp" alt="Close-up of a woman with clear, glowing skin" fetchpriority="high">
+        <!-- Cream hotspot, pinned to her cheek (point 0.618 / 0.443 of the photo) by js/hotspot-anchor.js -->
+        <div class="cream-hotspot" data-anchor="0.618 0.443">
+          <img src="assets/images/cream-smear.png" alt="Cream texture" class="cream-hotspot__swatch">
+          <div class="cream-hotspot__feature cream-hotspot__feature--1">
+            <span class="cream-hotspot__line"></span>
+            <span class="cream-hotspot__label">Feature One</span>
+          </div>
+          <div class="cream-hotspot__feature cream-hotspot__feature--2">
+            <span class="cream-hotspot__line"></span>
+            <span class="cream-hotspot__label">Feature Two</span>
+          </div>
+          <div class="cream-hotspot__feature cream-hotspot__feature--3">
+            <span class="cream-hotspot__line"></span>
+            <span class="cream-hotspot__label">Feature Three</span>
+          </div>
+          <div class="cream-hotspot__feature cream-hotspot__feature--4">
+            <span class="cream-hotspot__line"></span>
+            <span class="cream-hotspot__label">Feature Four</span>
+          </div>
+          <div class="cream-hotspot__feature cream-hotspot__feature--5">
+            <span class="cream-hotspot__line"></span>
+            <span class="cream-hotspot__label">Feature Five</span>
+          </div>
+        </div>
+        <div class="hero-b__bar">
+          <h1 class="hx-title">Skin that speaks <em>for itself</em></h1>
+          <p class="hx-lead">Great skin isn't accidental. It's understood, nurtured, and chosen. Start by understanding yours.</p>
+          <div class="hx-actions"><a href="#shop" class="hx-link">Shop bestsellers</a> <a href="#quiz" class="hero__cta">Take the Skin Quiz <span class="hero__cta-arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OPTION C · TYPE OVER WINDOW ===== -->
+    <section class="hero-c" data-option-block aria-label="Hero, option C">
+      <div class="hx">
+        <h1 class="hx-title">Skin that speaks <em>for itself</em></h1>
+        <div class="hero-c__row">
+          <p class="hx-lead">Great skin isn't accidental. It's understood, nurtured, and chosen. Start by understanding yours.</p>
+          <div class="hx-actions"><a href="#shop" class="hx-link">Shop bestsellers</a> <a href="#quiz" class="hero__cta">Take the Skin Quiz <span class="hero__cta-arrow" aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="hero-c__window" data-hotspot-scope>
+          <img class="hx-photo" data-hotspot-photo src="assets/images/hero-model.webp" alt="Close-up of a woman with clear, glowing skin" fetchpriority="high">
+          <!-- Cream hotspot, pinned to her cheek (point 0.618 / 0.443 of the photo) by js/hotspot-anchor.js -->
+          <div class="cream-hotspot" data-anchor="0.618 0.443">
+            <img src="assets/images/cream-smear.png" alt="Cream texture" class="cream-hotspot__swatch">
+            <div class="cream-hotspot__feature cream-hotspot__feature--1">
+              <span class="cream-hotspot__line"></span>
+              <span class="cream-hotspot__label">Feature One</span>
+            </div>
+            <div class="cream-hotspot__feature cream-hotspot__feature--2">
+              <span class="cream-hotspot__line"></span>
+              <span class="cream-hotspot__label">Feature Two</span>
+            </div>
+            <div class="cream-hotspot__feature cream-hotspot__feature--3">
+              <span class="cream-hotspot__line"></span>
+              <span class="cream-hotspot__label">Feature Three</span>
+            </div>
+            <div class="cream-hotspot__feature cream-hotspot__feature--4">
+              <span class="cream-hotspot__line"></span>
+              <span class="cream-hotspot__label">Feature Four</span>
+            </div>
+            <div class="cream-hotspot__feature cream-hotspot__feature--5">
+              <span class="cream-hotspot__line"></span>
+              <span class="cream-hotspot__label">Feature Five</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OPTION D · GLASS CARD ===== -->
+    <section class="hero-d" data-option-block aria-label="Hero, option D">
+      <div class="hx" data-hotspot-scope>
+        <img class="hx-photo" data-hotspot-photo src="assets/images/hero-model.webp" alt="Close-up of a woman with clear, glowing skin" fetchpriority="high">
+        <div class="hero__overlay"></div>
+        <!-- Cream hotspot, pinned to her cheek (point 0.618 / 0.443 of the photo) by js/hotspot-anchor.js -->
+        <div class="cream-hotspot" data-anchor="0.618 0.443">
+          <img src="assets/images/cream-smear.png" alt="Cream texture" class="cream-hotspot__swatch">
+          <div class="cream-hotspot__feature cream-hotspot__feature--1">
+            <span class="cream-hotspot__line"></span>
+            <span class="cream-hotspot__label">Feature One</span>
+          </div>
+          <div class="cream-hotspot__feature cream-hotspot__feature--2">
+            <span class="cream-hotspot__line"></span>
+            <span class="cream-hotspot__label">Feature Two</span>
+          </div>
+          <div class="cream-hotspot__feature cream-hotspot__feature--3">
+            <span class="cream-hotspot__line"></span>
+            <span class="cream-hotspot__label">Feature Three</span>
+          </div>
+          <div class="cream-hotspot__feature cream-hotspot__feature--4">
+            <span class="cream-hotspot__line"></span>
+            <span class="cream-hotspot__label">Feature Four</span>
+          </div>
+          <div class="cream-hotspot__feature cream-hotspot__feature--5">
+            <span class="cream-hotspot__line"></span>
+            <span class="cream-hotspot__label">Feature Five</span>
+          </div>
+        </div>
+        <div class="hero-d__card">
+          <span class="hx-eyebrow">Ayurvedic skincare</span>
+          <h1 class="hx-title">Skin that speaks <em>for itself</em></h1>
+          <p class="hx-lead">Great skin isn't accidental. It's understood, nurtured, and chosen. Start by understanding yours.</p>
+          <div class="hx-actions"><a href="#quiz" class="hero__cta">Take the Skin Quiz <span class="hero__cta-arrow" aria-hidden="true">↗</span></a> <a href="#shop" class="hx-link">Shop bestsellers</a></div>
+        </div>
+        <p class="hero-d__rail" aria-hidden="true">Vata · Pitta · Kapha</p>
+      </div>
+    </section>
+
+    <!-- ================= TRUST BAR =================
+         Slow marquee of brand promises. The second list is a copy so the
+         loop is seamless; screen readers skip it (aria-hidden).
+         ⚠ [CLIENT] every claim here must be verified (see DECISIONS.md). -->
+    <section class="trust" aria-label="Why Ciamor">
+      <div class="container">
+        <div class="trust__frame">
+          <div class="trust__marquee">
+            <div class="trust__track">
+              <ul class="trust__list">
+                <li>100% Ayurvedic</li>
+                <li>Dermatologist tested</li>
+                <li>No parabens</li>
+                <li>Cruelty free</li>
+                <li>2,300+ verified reviews</li>
+                <li>Ships worldwide</li>
+                <li>Free shipping over $XX</li>
+              </ul>
+              <ul class="trust__list" aria-hidden="true">
+                <li>100% Ayurvedic</li>
+                <li>Dermatologist tested</li>
+                <li>No parabens</li>
+                <li>Cruelty free</li>
+                <li>2,300+ verified reviews</li>
+                <li>Ships worldwide</li>
+                <li>Free shipping over $XX</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Pause control: anything that moves for more than 5s needs one (WCAG 2.2.2) -->
+          <button class="trust__toggle" type="button" aria-pressed="false">
+            <span class="visually-hidden">Pause scrolling text</span>
+            <svg class="trust__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg class="trust__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <nav class="option-switch" aria-label="Hero layout options">
+    <span>Hero</span>
+    <button type="button" data-option="a">A · Split</button>
+    <button type="button" data-option="b">B · Baseline</button>
+    <button type="button" data-option="c">C · Window</button>
+    <button type="button" data-option="d">D · Glass card</button>
+  </nav>
+
+  <script src="js/sections/nav.js"></script>
+  <script src="js/sections/trust.js"></script>
+  <script src="js/hotspot-anchor.js"></script>
+  <script>
+    /* Preview switcher: ?option=b opens on B. Only one hero shows at a time. */
+    (function () {
+      const buttons = document.querySelectorAll('.option-switch button');
+      function show(letter) {
+        document.documentElement.dataset.option = letter;
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.option === letter)));
+        try { history.replaceState(null, '', location.pathname + '?option=' + letter); } catch (e) {}
+        if (window.ciamorPlaceHotspots) window.ciamorPlaceHotspots();   // re-pin to the newly visible photo
+      }
+      buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.option)));
+      show(new URLSearchParams(location.search).get('option') || 'a');
+    })();
+  </script>
+</body>
+</html>
