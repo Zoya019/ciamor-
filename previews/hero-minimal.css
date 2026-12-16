@@ -1,0 +1,195 @@
+/* ==========================================================================
+   HERO: 4 MINIMAL, QUIZ-FOCUSED OPTIONS (preview only)
+   All four: full-bleed photo, one screen tall, sharp bottom edge, the cream
+   hotspot pinned to her cheek, and as little copy as possible: the hero has
+   one job, which is getting people into the Skin Quiz.
+   ========================================================================== */
+
+[data-option-block] { display: none; }
+html[data-option="a"] .hm-a,
+html[data-option="b"] .hm-b,
+html[data-option="c"] .hm-c,
+html[data-option="d"] .hm-d { display: block; }
+
+/* ---------- Shared frame ---------- */
+.hm {
+  position: relative;
+  height: calc(100vh - var(--announce-h));
+  height: calc(100svh - var(--announce-h));
+  min-height: 560px;
+  overflow: hidden;
+  color: var(--color-white);
+  background: var(--color-ink);
+}
+.hm-photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 38% center;
+  transform: scale(1.08);
+}
+/* Portrait screens: slide the crop so her cheek (and the hotspot) stays in frame */
+@media (max-aspect-ratio: 1/1) { .hm-photo { object-position: 62% center; } }
+
+/* One soft shade from the bottom only: eyes and cheek stay untouched */
+.hm::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(var(--color-shade-rgb), 0.55) 0%, rgba(var(--color-shade-rgb), 0.18) 30%, rgba(var(--color-shade-rgb), 0) 50%);
+}
+.hm .cream-hotspot { top: 0; left: 0; width: 120px; height: 120px; }
+.hm-content { position: absolute; z-index: 6; }    /* above the shade, below the hotspot spotlight */
+
+.hm-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  text-shadow: 0 1px 12px rgba(var(--color-shade-rgb), 0.18);
+}
+.hm-title em { font-style: italic; }
+.hm .hero__cta { font-size: var(--text-sm); padding: 14px 26px; }
+
+
+/* ==========================================================================
+   A · CENTRE STAGE
+   Headline + one button, centred at the bottom. Nothing else.
+   ========================================================================== */
+.hm-a .hm-content {
+  left: 50%; bottom: clamp(40px, 8vh, 88px);
+  transform: translateX(-50%);
+  width: min(92%, 900px);
+  text-align: center;
+}
+.hm-a .hm-title { font-size: clamp(2.75rem, 1.6rem + 3.6vw, 5.25rem); margin-bottom: var(--space-6); }
+
+
+/* ==========================================================================
+   B · CORNERS
+   Two corners, two jobs: a very large stacked headline bottom-left, the quiz
+   button bottom-right with one quiet line under it. The face owns the middle.
+   ========================================================================== */
+.hm-b .hm-content {
+  left: max(4vw, var(--gutter)); right: max(4vw, var(--gutter)); bottom: clamp(32px, 6vh, 64px);
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: var(--space-6);
+}
+.hm-b .hm-title { font-size: clamp(3rem, 1.4rem + 5vw, 7rem); line-height: 0.94; }
+.hm-b__side { display: grid; justify-items: end; gap: var(--space-3); text-align: right; }
+.hm-b__note { font-size: var(--text-fine); letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8; }
+@media (max-width: 767px) {
+  .hm-b .hm-content { flex-direction: column; align-items: flex-start; }
+  .hm-b__side { justify-items: start; text-align: left; }
+}
+
+
+/* ==========================================================================
+   C · FIRST QUESTION
+   The hero IS the first quiz question. Three answers, one per dosha, each
+   starting the quiz with that answer already picked. The most direct route
+   into the quiz, and it teaches the three doshas without saying "dosha".
+   ========================================================================== */
+.hm-c .hm-content {
+  left: max(4vw, var(--gutter)); bottom: clamp(36px, 7vh, 80px);
+  width: min(720px, calc(100% - 2 * var(--gutter)));
+}
+.hm-c__brand {
+  display: block;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.hm-c .hm-title { font-size: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); margin-bottom: var(--space-6); }
+.hm-c__answers { display: flex; flex-wrap: wrap; gap: var(--space-3); list-style: none; }
+.hm-c__answers a {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  padding: 13px 20px;
+  color: var(--color-white);
+  text-decoration: none;
+  font-size: var(--text-sm);
+  letter-spacing: 0.03em;
+  border: 1px solid rgba(var(--color-white-rgb), 0.55);
+  background: rgba(var(--color-white-rgb), 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+.hm-c__answers a:hover,
+.hm-c__answers a:focus-visible { background: var(--color-white); color: var(--color-text-primary); border-color: var(--color-white); }
+.hm-c__answers span { font-family: var(--font-display); font-style: italic; font-size: var(--text-accent); line-height: 1; opacity: 0.75; }
+.hm-c__more {
+  display: inline-block;
+  margin-top: var(--space-5);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-cta);
+  color: rgba(var(--color-white-rgb), 0.85);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(var(--color-white-rgb), 0.5);
+  padding-bottom: 2px;
+}
+.hm-c__more:hover { color: var(--color-white); border-color: var(--color-white); }
+@media (max-width: 767px) {
+  .hm-c__answers { flex-direction: column; align-items: stretch; }
+  .hm-c__answers a { justify-content: space-between; }
+}
+
+
+/* ==========================================================================
+   D · QUIZ SEAL
+   One line of headline bottom-left; the quiz button is a round "seal" whose
+   text ring turns slowly, bottom-right. A common Awwwards move; here it
+   doubles as the only call to action, so it can't be missed.
+   ========================================================================== */
+.hm-d .hm-content {
+  left: max(4vw, var(--gutter)); right: max(4vw, var(--gutter)); bottom: clamp(32px, 6vh, 64px);
+  display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6);
+}
+.hm-d .hm-title { font-size: clamp(2.5rem, 1.4rem + 3.4vw, 5rem); max-width: 14ch; }
+.hm-seal {
+  position: relative;
+  flex-shrink: 0;
+  width: clamp(124px, 11vw, 168px); aspect-ratio: 1;
+  display: grid; place-items: center;
+  color: var(--color-white);
+  text-decoration: none;
+}
+.hm-seal__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: seal-spin 22s linear infinite; }
+.hm-seal__ring text { font-family: var(--font-body); font-size: 8px; letter-spacing: 0; text-transform: uppercase; fill: currentColor; }
+.hm-seal__core {
+  width: 46%; aspect-ratio: 1;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--color-accent);
+  font-size: var(--text-h3);
+  transition: transform var(--dur-base) var(--ease-out), background var(--dur-fast);
+}
+.hm-seal:hover .hm-seal__core { transform: scale(1.12) rotate(45deg); background: var(--color-accent-dark); }
+.hm-seal:hover .hm-seal__ring { animation-play-state: paused; }
+@keyframes seal-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hm-seal__ring { animation: none; } }
+
+
+/* ---------- Preview switcher ---------- */
+.option-switch {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+  z-index: 500;
+  display: flex; gap: 4px; align-items: center;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(var(--color-ink-rgb), 0.88);
+  box-shadow: var(--shadow-float);
+  max-width: calc(100% - 24px);
+  overflow-x: auto;
+}
+.option-switch span { padding-inline: 12px 6px; font-size: var(--text-xs); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(var(--color-white-rgb), 0.7); white-space: nowrap; }
+.option-switch button {
+  padding: 8px 14px; border: 0; border-radius: var(--radius-pill);
+  background: transparent; color: var(--color-white);
+  font-family: var(--font-body); font-size: var(--text-sm); cursor: pointer; white-space: nowrap;
+}
+.option-switch button[aria-pressed="true"] { background: var(--color-white); color: var(--color-ink); }
