@@ -1,0 +1,211 @@
+/* ==========================================================================
+   PREVIEW: 4 ideas for "Shop by category"
+   html[data-option="a"] shows idea A, etc.
+   ========================================================================== */
+.ci { display: none; }
+html[data-option="a"] .ci--a,
+html[data-option="b"] .ci--b,
+html[data-option="c"] .ci--c,
+html[data-option="d"] .ci--d { display: block; }
+
+.ci-note {
+  padding: var(--space-3) var(--gutter);
+  font-size: var(--text-fine);
+  text-align: center;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* Shared head: title left, Explore shop right (as in Zoya's frame) */
+.ci-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: var(--space-5); flex-wrap: wrap;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+.ci-head .section-lead { max-width: 42ch; }
+.ci ul { list-style: none; }
+.ci a:not(.btn) { text-decoration: none; color: var(--color-text-primary); }   /* :not(.btn) keeps the button white-on-brown */
+.ci img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ==========================================================================
+   A · STAGGERED TRIPTYCH: Zoya's layout, refined
+   - Each category gets its own photo (the frame repeated one photo 3×).
+   - Flat beige circle → frosted glass disc (same glass as the pills/footer),
+     with a product count, so it reads as a label, not a sticker.
+   - The middle card sits lower (the stagger) and the whole row is sharp-edged.
+   - Hover: photo zooms slowly, the disc lifts, "Shop cleansers →" slides up.
+   ========================================================================== */
+.a-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); padding-bottom: clamp(48px, 7vw, 104px); }
+.a-row li:nth-child(2) { transform: translateY(clamp(48px, 7vw, 104px)); }   /* the stagger */
+.a-card { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; }
+.a-card__img { position: absolute; inset: 0; }
+.a-card__img img { transition: transform 1.2s var(--ease-out); }
+.a-card::after {   /* faint shade so the disc + CTA read on any photo */
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(var(--color-shade-rgb), 0.35), transparent 45%);
+}
+.a-card__badge {
+  position: absolute; left: 50%; top: 50%; z-index: 1;
+  width: clamp(128px, 12vw, 168px); aspect-ratio: 1;
+  display: grid; place-content: center; gap: 6px;
+  border-radius: 50%;
+  text-align: center;
+  background: rgba(var(--color-white-rgb), 0.62);   /* enough white that brown text reads on dark photos too */
+  border: 1px solid rgba(var(--color-white-rgb), 0.7);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  transform: translate(-50%, -50%);
+  transition: transform var(--dur-base) var(--ease-out), background var(--dur-base);
+}
+.a-card__name { font-family: var(--font-display); font-size: var(--text-accent); line-height: 1.05; color: var(--color-text-primary); }
+.a-card__count { font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-primary); opacity: 0.75; }
+.a-card__cta {
+  position: absolute; left: 0; right: 0; bottom: var(--space-5); z-index: 1;
+  text-align: center;
+  font-size: var(--text-sm); letter-spacing: var(--tracking-cta);
+  color: var(--color-white);
+  opacity: 0; transform: translateY(10px);
+  transition: opacity var(--dur-base), transform var(--dur-base) var(--ease-out);
+}
+.a-card:hover .a-card__img img, .a-card:focus-visible .a-card__img img { transform: scale(1.06); }
+.a-card:hover .a-card__badge, .a-card:focus-visible .a-card__badge { transform: translate(-50%, -54%) scale(1.05); background: rgba(var(--color-white-rgb), 0.78); }
+.a-card:hover .a-card__cta, .a-card:focus-visible .a-card__cta { opacity: 1; transform: none; }
+@media (hover: none) { .a-card__cta { opacity: 1; transform: none; } }   /* phones: always show */
+
+/* ==========================================================================
+   B · ARCH WINDOWS: the jharokha / temple-window arch, a quiet Ayurvedic cue.
+   Breaks the sharp-edge rule on purpose (only the photo tops are curved).
+   ========================================================================== */
+.b-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 48px); }
+.b-card { display: block; }
+.b-card__arch {
+  position: relative; display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+}
+.b-card__arch::after {   /* thin inner arch line that tightens on hover */
+  content: ''; position: absolute; inset: 14px;
+  border: 1px solid rgba(var(--color-white-rgb), 0.7);
+  border-radius: 999px 999px 0 0; border-bottom: 0;
+  transition: inset var(--dur-base) var(--ease-out);
+}
+.b-card__arch img { transition: transform 1.2s var(--ease-out); }
+.b-card:hover .b-card__arch img { transform: scale(1.05); }
+.b-card:hover .b-card__arch::after { inset: 22px; }
+.b-card__num { display: block; margin-top: var(--space-5); font-family: var(--font-display); font-style: italic; font-size: var(--text-numeral); color: var(--color-text-secondary); }
+.b-card__name { display: block; margin-top: var(--space-1); font-family: var(--font-display); font-size: var(--text-h3); line-height: 1.1; }
+.b-card__name::after { content: ' →'; font-size: 0.6em; opacity: 0; transition: opacity var(--dur-fast); }
+.b-card:hover .b-card__name::after { opacity: 1; }
+.b-card__note { display: block; margin-top: var(--space-2); font-size: var(--text-ui); color: var(--color-text-secondary); }
+
+/* ==========================================================================
+   C · EDITORIAL INDEX: big serif list; on desktop a photo floats next to the
+   cursor while you hover a row. Phones (no hover) show a small thumbnail.
+   ========================================================================== */
+.c-list { border-top: 1px solid var(--color-line-strong); }
+.c-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto 48px 32px;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: clamp(20px, 2.6vw, 36px);
+  border-bottom: 1px solid var(--color-line-strong);
+  transition: padding var(--dur-base) var(--ease-out), color var(--dur-fast);
+}
+.c-row__num { font-family: var(--font-display); font-style: italic; font-size: var(--text-numeral); color: var(--color-text-secondary); }
+.c-row__name { font-family: var(--font-display); font-size: var(--text-display); font-weight: 400; line-height: 1; transition: transform var(--dur-base) var(--ease-out); }
+.c-row__note { font-size: var(--text-ui); color: var(--color-text-secondary); }
+.c-row__count { font-size: var(--text-sm); color: var(--color-text-secondary); text-align: right; }
+.c-row__thumb { display: none; }
+.c-row__arrow { font-size: var(--text-accent); transition: transform var(--dur-base) var(--ease-out); }
+.c-row:hover .c-row__name, .c-row:focus-visible .c-row__name { transform: translateX(16px); font-style: italic; }
+.c-row:hover .c-row__arrow, .c-row:focus-visible .c-row__arrow { transform: translateX(6px) rotate(-45deg); }
+/* Dim the rows you're NOT on, so the hovered one leads */
+.c-list:hover .c-row { color: var(--color-text-secondary); }
+.c-list:hover .c-row:hover { color: var(--color-text-primary); }
+
+/* The floating photo (positioned by JS at the cursor) */
+.c-float {
+  position: fixed; left: 0; top: 0; z-index: 50;
+  width: clamp(200px, 18vw, 280px); aspect-ratio: 3 / 4;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.9) rotate(-3deg);
+  transition: opacity var(--dur-base), transform var(--dur-base) var(--ease-out);
+}
+.c-float.is-on { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-3deg); }
+.c-float__img { position: absolute; inset: 0; opacity: 0; transition: opacity var(--dur-fast); box-shadow: var(--shadow-float); }
+.c-float__img.is-on { opacity: 1; }
+
+@media (hover: none), (max-width: 767px) {
+  .c-float { display: none; }
+  .c-row { grid-template-columns: 1fr 88px; grid-template-areas: "name thumb" "note thumb"; align-items: center; row-gap: var(--space-1); }
+  .c-row__num, .c-row__count, .c-row__arrow { display: none; }
+  .c-row__name { grid-area: name; font-size: var(--text-h2); }
+  .c-row__note { grid-area: note; }
+  .c-row__thumb { grid-area: thumb; display: block; aspect-ratio: 1; overflow: hidden; }
+}
+
+/* ==========================================================================
+   D · TEXTURE CIRCLES: Zoya's circle made the hero. Each category is a round
+   photo inside a ring of text that turns slowly when you hover it.
+   ========================================================================== */
+.d-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 64px); }
+.d-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.d-card__disc { position: relative; display: block; width: 100%; max-width: 340px; aspect-ratio: 1; }
+.d-card__disc img {
+  position: absolute; inset: 13%;
+  width: 74%; height: 74%;
+  border-radius: 50%;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.d-card__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: transform 0.6s var(--ease-out); }
+.d-card__ring text { font-family: var(--font-body); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; fill: var(--color-text-primary); }
+.d-card:hover .d-card__disc img { transform: scale(1.06); }
+@media (prefers-reduced-motion: no-preference) {
+  .d-card:hover .d-card__ring { animation: d-spin 14s linear infinite; }
+}
+@keyframes d-spin { to { transform: rotate(360deg); } }
+.d-card__name { margin-top: var(--space-4); font-family: var(--font-display); font-size: var(--text-h3); }
+.d-card__count { margin-top: var(--space-1); font-size: var(--text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-secondary); }
+
+/* ==========================================================================
+   PHONES: A, B and D become a sideways swipe row (78% wide cards: the peek
+   of the next one says "swipe"); A loses its stagger.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .a-row, .b-row, .d-row {
+    display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter);
+    padding-bottom: 0;
+    scroll-padding-inline: var(--gutter);   /* snap the first card to the text edge, not the screen edge */
+  }
+  .a-row::-webkit-scrollbar, .b-row::-webkit-scrollbar, .d-row::-webkit-scrollbar { display: none; }
+  .a-row > *, .b-row > *, .d-row > * { scroll-snap-align: start; }
+  .a-row li:nth-child(2) { transform: none; }
+  .d-row { grid-auto-columns: 64%; }
+  .ci-head .btn { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-card__img img, .b-card__arch img, .d-card__disc img, .c-row__name { transition: none; }
+  .c-float { display: none; }
+}
+
+/* ---- Option switcher ---- */
+.option-switch {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+  z-index: 500;
+  display: flex; gap: 4px; align-items: center;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(var(--color-ink-rgb), 0.88);
+  box-shadow: var(--shadow-float);
+  max-width: calc(100% - 24px);
+  overflow-x: auto;
+}
+.option-switch span { padding-inline: 12px 6px; font-size: var(--text-xs); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(var(--color-white-rgb), 0.7); white-space: nowrap; }
+.option-switch button { padding: 8px 14px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-white); font-family: var(--font-body); font-size: var(--text-sm); cursor: pointer; white-space: nowrap; }
+.option-switch button[aria-pressed="true"] { background: var(--color-white); color: var(--color-ink); }
