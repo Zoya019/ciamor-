@@ -107,41 +107,51 @@
       <div class="hero__overlay"></div>
 
       <!-- Cream hotspot: hover reveals 5 feature labels (hidden on mobile) -->
-      <!-- data-anchor = the point on her cheek in the photo (0–1 across, 0–1 down);
+      <!-- CREAM HOTSPOT
+           data-anchor = the point on her cheek in the photo (0–1 across, 0–1 down);
            js/hotspot-anchor.js keeps the hotspot there at every screen size.
-           tabindex="0" lets keyboard users open it too (focus = hover). -->
+           It's a real <button>: hover opens it on desktop, tap opens it on phones,
+           Enter/Space opens it from the keyboard (js/sections/hero.js).
+           [CLIENT] the five benefit labels below are placeholders. -->
       <div class="cream-hotspot" data-anchor="0.618 0.443">
-        <span class="cream-hotspot__trigger" tabindex="0" role="img" aria-label="Cream texture. [CLIENT: five feature labels]">
+        <button class="cream-hotspot__trigger" type="button" aria-expanded="false" aria-controls="cream-benefits">
           <img src="assets/images/cream-smear.png" alt="" class="cream-hotspot__swatch">
-        </span>
-        <div class="cream-hotspot__feature cream-hotspot__feature--1">
-          <span class="cream-hotspot__line"></span>
-          <span class="cream-hotspot__label">Feature One</span>
-        </div>
-        <div class="cream-hotspot__feature cream-hotspot__feature--2">
-          <span class="cream-hotspot__line"></span>
-          <span class="cream-hotspot__label">Feature Two</span>
-        </div>
-        <div class="cream-hotspot__feature cream-hotspot__feature--3">
-          <span class="cream-hotspot__line"></span>
-          <span class="cream-hotspot__label">Feature Three</span>
-        </div>
-        <div class="cream-hotspot__feature cream-hotspot__feature--4">
-          <span class="cream-hotspot__line"></span>
-          <span class="cream-hotspot__label">Feature Four</span>
-        </div>
-        <div class="cream-hotspot__feature cream-hotspot__feature--5">
-          <span class="cream-hotspot__line"></span>
-          <span class="cream-hotspot__label">Feature Five</span>
-        </div>
+          <span class="visually-hidden">Show what's in the cream</span>
+        </button>
+        <!-- Hint: says "hover" on mouse screens and "tap" on touch screens (CSS picks one) -->
+        <p class="cream-hotspot__hint" aria-hidden="true">
+          <span class="cream-hotspot__hint-hover">Hover the cream</span>
+          <span class="cream-hotspot__hint-touch">Tap the cream</span>
+        </p>
+        <ul class="cream-hotspot__features" id="cream-benefits" aria-label="What's in the cream">
+          <li class="cream-hotspot__feature cream-hotspot__feature--1">
+            <span class="cream-hotspot__line" aria-hidden="true"></span>
+            <span class="cream-hotspot__label">Feature One</span>
+          </li>
+          <li class="cream-hotspot__feature cream-hotspot__feature--2">
+            <span class="cream-hotspot__line" aria-hidden="true"></span>
+            <span class="cream-hotspot__label">Feature Two</span>
+          </li>
+          <li class="cream-hotspot__feature cream-hotspot__feature--3">
+            <span class="cream-hotspot__line" aria-hidden="true"></span>
+            <span class="cream-hotspot__label">Feature Three</span>
+          </li>
+          <li class="cream-hotspot__feature cream-hotspot__feature--4">
+            <span class="cream-hotspot__line" aria-hidden="true"></span>
+            <span class="cream-hotspot__label">Feature Four</span>
+          </li>
+          <li class="cream-hotspot__feature cream-hotspot__feature--5">
+            <span class="cream-hotspot__line" aria-hidden="true"></span>
+            <span class="cream-hotspot__label">Feature Five</span>
+          </li>
+        </ul>
       </div>
 
       <div class="hero__content">
         <span class="hero__eyebrow">Ayurvedic skincare</span>
         <h1 class="hero__headline">Skin that speaks<br><em>for itself</em></h1>
-        <p class="hero__subtext">
-          Great skin isn't accidental. It's understood, nurtured, and chosen. Start by understanding yours.
-        </p>
+        <!-- One line: what the hero is for (the quiz) and what you get from it -->
+        <p class="hero__subtext">Find your dosha, then the ritual your skin is asking for.</p>
         <div class="hero__actions">
           <a href="#quiz" class="hero__cta">
             Take the Skin Quiz <span class="hero__cta-arrow" aria-hidden="true">↗</span>
@@ -679,6 +689,7 @@
 
   <script src="js/sections/nav.js"></script>
   <script src="js/hotspot-anchor.js"></script>
+  <script src="js/sections/hero.js"></script>
   <script src="js/motion.js"></script>
   <script src="js/carousel.js"></script>
   <script src="js/sections/trust.js"></script>

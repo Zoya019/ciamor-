@@ -20,6 +20,14 @@ Where a question was still open, I used my earlier recommendation, marked **(def
 
 ---
 
+## Hero: one-line subtext + cream hint + hotspot on phones ✅ (Dec 2026, Zoya)
+- **Subtext is one line:** "Find your dosha, then the ritual your skin is asking for." It replaces Zoya's three-line copy (at her request) and names the site's aim: quiz first, then the ritual.
+- **Hint next to the cream:** "Hover the cream" on mouse screens, "Tap the cream" on touch screens. Fades in after the hero copy, disappears for good once the swatch has been opened, so it never nags.
+- **The hotspot is now a real `<button>`** with `aria-expanded`. Works by hover (mouse), tap (phones) and Enter/Space (keyboard). Tap outside or Escape closes it.
+- **Phones get the hotspot** (the reference hid it): the photo crop slides to 64% so her cheek is on screen. Tapping opens the five benefits as a list under the swatch, and the hero copy fades out meanwhile so the two never overlap.
+- **Short phones (≤ 700px tall):** eyebrow hidden, smaller headline and swatch. **Very short (≤ 600px, e.g. iPhone SE):** subtext hidden too, and the hint loses its line. Headline + quiz button are the essentials.
+- Benefit labels are still "Feature One–Five": client to supply (see Client to-dos).
+
 ## Hero polish ✅ (Dec 2026, Zoya: "keep the layout, make it more professional")
 
 Zoya looked at 8 alternative heroes (`previews/hero-layouts.html`, `previews/hero-minimal.html`) and kept her own layout. Refinements:
