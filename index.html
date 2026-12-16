@@ -206,175 +206,84 @@
             <!-- [CLIENT] verify rating + review count -->
             <p class="shop__rating" data-reveal><span class="stars" aria-hidden="true">★★★★★</span> 4.8 average · 2,300+ verified reviews</p>
           </div>
-          <a href="#" class="btn btn--outline" data-reveal>Explore the shop <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          <a href="#" class="link-arrow" data-reveal>Shop all products <span class="link-arrow__icon" aria-hidden="true">→</span></a>
         </header>
 
-        <!-- Tabs: role="tablist" + arrow-key support in js/sections/shop.js.
-             "Shop by Dosha" tab removed: the dosha section below does that job. -->
-        <div class="shop__bar" data-reveal>
-          <div class="tabs" role="tablist" aria-label="Browse products">
-            <button class="tab" role="tab" id="tab-all" aria-controls="panel-all" aria-selected="true">All products</button>
-            <button class="tab" role="tab" id="tab-category" aria-controls="panel-category" aria-selected="false" tabindex="-1">By category</button>
-            <button class="tab" role="tab" id="tab-concern" aria-controls="panel-concern" aria-selected="false" tabindex="-1">By concern</button>
-          </div>
-        </div>
+        <!-- Layout A (chosen Dec 2026): one "most loved" feature + 4 products.
+             No tabs, no carousel: every product is visible at once.
+             [CLIENT] product data: only "Hydrating Face Scrub" is real (it's on the jar label);
+             names, prices, sizes, ratings and dosha tags are placeholders. -->
+        <div class="shop__layout">
+          <article class="shop-feature" data-reveal="clip">
+            <img src="assets/images/home/quiz-cream-on-skin.webp" alt="Cream smoothed across glowing skin" loading="lazy" width="1200" height="800">
+            <div class="shop-feature__body">
+              <span class="shop-feature__tag">Most loved</span>
+              <h3 class="shop-feature__name"><a href="#">Hydrating Face Scrub</a></h3>
+              <p class="shop-feature__line">[CLIENT: why people love it, one line]</p>
+              <div class="shop-feature__row">
+                <span>$XX · [50 ml]</span>
+                <button class="btn btn--light js-add" type="button" data-name="Hydrating Face Scrub">Add to bag</button>
+              </div>
+            </div>
+          </article>
 
-        <!-- Panel 1: product carousel -->
-        <div class="tab-panel" role="tabpanel" id="panel-all" aria-labelledby="tab-all" data-carousel>
-          <div class="shop__arrows carousel-controls">
-            <button class="carousel-btn" type="button" data-carousel-prev aria-label="Previous products">←</button>
-            <button class="carousel-btn" type="button" data-carousel-next aria-label="Next products">→</button>
-          </div>
-
-          <!-- [CLIENT] product data: only "Hydrating Face Scrub" is real (it's on the jar label).
-               Names, prices, ratings and dosha tags below are placeholders. -->
-          <ul class="scroller products" data-carousel-track data-stagger="90">
-            <li class="product-card" data-reveal>
-              <div class="product-card__media">
-                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
-                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Hydrating Face Scrub jar" loading="lazy" width="900" height="972">
-                <a class="product-card__dosha" href="#doshas">Vata</a>
-                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save Hydrating Face Scrub to wishlist">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                </button>
-                <form class="product-card__quick" aria-label="Quick add Hydrating Face Scrub">
-                  <label><input type="radio" name="p1" value="subscribe"> Subscribe &amp; save 15%</label>
-                  <label><input type="radio" name="p1" value="once" checked> One-time purchase</label>
-                  <button class="btn btn--primary" type="submit">Add to bag</button>
-                </form>
+          <ul class="shop__grid" data-stagger="90">
+            <li class="pc" data-reveal>
+              <a class="pc__media" href="#" tabindex="-1" aria-hidden="true">
+                <img src="assets/images/home/product-jar.webp" alt="" loading="lazy" width="900" height="972">
+              </a>
+              <button class="pc__wish" type="button" aria-pressed="false" aria-label="Save [Face oil] to wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+              <div class="pc__info">
+                <span class="pc__dosha pc__dosha--vata">Vata</span>
+                <h3 class="pc__name"><a href="#">[Face oil]</a></h3>
+                <p class="pc__meta"><span class="pc__price">$XX</span> <span class="pc__size">· [50 ml]</span> <span class="pc__rating"><span class="stars" aria-hidden="true">★</span> 4.8<span class="visually-hidden"> out of 5</span></span></p>
               </div>
-              <div class="product-card__info">
-                <h3 class="product-card__name"><a href="#">Hydrating Face Scrub</a></h3>
-                <p class="product-card__price">$XX.XX</p>
-                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
-              </div>
+              <button class="pc__add" type="button" data-name="[Face oil]">Add to bag <span aria-hidden="true">+</span></button>
             </li>
-            <li class="product-card" data-reveal>
-              <div class="product-card__media">
-                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
-                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
-                <a class="product-card__dosha" href="#doshas">Pitta</a>
-                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                </button>
-                <form class="product-card__quick" aria-label="Quick add product">
-                  <label><input type="radio" name="p2" value="subscribe"> Subscribe &amp; save 15%</label>
-                  <label><input type="radio" name="p2" value="once" checked> One-time purchase</label>
-                  <button class="btn btn--primary" type="submit">Add to bag</button>
-                </form>
+            <li class="pc" data-reveal>
+              <a class="pc__media" href="#" tabindex="-1" aria-hidden="true">
+                <img src="assets/images/home/product-jar.webp" alt="" loading="lazy" width="900" height="972">
+              </a>
+              <button class="pc__wish" type="button" aria-pressed="false" aria-label="Save [Cooling gel] to wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+              <div class="pc__info">
+                <span class="pc__dosha pc__dosha--pitta">Pitta</span>
+                <h3 class="pc__name"><a href="#">[Cooling gel]</a></h3>
+                <p class="pc__meta"><span class="pc__price">$XX</span> <span class="pc__size">· [50 ml]</span> <span class="pc__rating"><span class="stars" aria-hidden="true">★</span> 4.8<span class="visually-hidden"> out of 5</span></span></p>
               </div>
-              <div class="product-card__info">
-                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
-                <p class="product-card__price">$XX.XX</p>
-                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
-              </div>
+              <button class="pc__add" type="button" data-name="[Cooling gel]">Add to bag <span aria-hidden="true">+</span></button>
             </li>
-            <li class="product-card" data-reveal>
-              <div class="product-card__media">
-                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
-                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
-                <a class="product-card__dosha" href="#doshas">Kapha</a>
-                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                </button>
-                <form class="product-card__quick" aria-label="Quick add product">
-                  <label><input type="radio" name="p3" value="subscribe"> Subscribe &amp; save 15%</label>
-                  <label><input type="radio" name="p3" value="once" checked> One-time purchase</label>
-                  <button class="btn btn--primary" type="submit">Add to bag</button>
-                </form>
+            <li class="pc" data-reveal>
+              <a class="pc__media" href="#" tabindex="-1" aria-hidden="true">
+                <img src="assets/images/home/product-jar.webp" alt="" loading="lazy" width="900" height="972">
+              </a>
+              <button class="pc__wish" type="button" aria-pressed="false" aria-label="Save [Face mist] to wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+              <div class="pc__info">
+                <span class="pc__dosha pc__dosha--pitta">Pitta</span>
+                <h3 class="pc__name"><a href="#">[Face mist]</a></h3>
+                <p class="pc__meta"><span class="pc__price">$XX</span> <span class="pc__size">· [50 ml]</span> <span class="pc__rating"><span class="stars" aria-hidden="true">★</span> 4.8<span class="visually-hidden"> out of 5</span></span></p>
               </div>
-              <div class="product-card__info">
-                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
-                <p class="product-card__price">$XX.XX</p>
-                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
-              </div>
+              <button class="pc__add" type="button" data-name="[Face mist]">Add to bag <span aria-hidden="true">+</span></button>
             </li>
-            <li class="product-card" data-reveal>
-              <div class="product-card__media">
-                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
-                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
-                <a class="product-card__dosha" href="#doshas">Vata</a>
-                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                </button>
-                <form class="product-card__quick" aria-label="Quick add product">
-                  <label><input type="radio" name="p4" value="subscribe"> Subscribe &amp; save 15%</label>
-                  <label><input type="radio" name="p4" value="once" checked> One-time purchase</label>
-                  <button class="btn btn--primary" type="submit">Add to bag</button>
-                </form>
+            <li class="pc" data-reveal>
+              <a class="pc__media" href="#" tabindex="-1" aria-hidden="true">
+                <img src="assets/images/home/product-jar.webp" alt="" loading="lazy" width="900" height="972">
+              </a>
+              <button class="pc__wish" type="button" aria-pressed="false" aria-label="Save [Clay mask] to wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+              <div class="pc__info">
+                <span class="pc__dosha pc__dosha--kapha">Kapha</span>
+                <h3 class="pc__name"><a href="#">[Clay mask]</a></h3>
+                <p class="pc__meta"><span class="pc__price">$XX</span> <span class="pc__size">· [50 ml]</span> <span class="pc__rating"><span class="stars" aria-hidden="true">★</span> 4.8<span class="visually-hidden"> out of 5</span></span></p>
               </div>
-              <div class="product-card__info">
-                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
-                <p class="product-card__price">$XX.XX</p>
-                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
-              </div>
+              <button class="pc__add" type="button" data-name="[Clay mask]">Add to bag <span aria-hidden="true">+</span></button>
             </li>
-            <li class="product-card" data-reveal>
-              <div class="product-card__media">
-                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
-                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
-                <a class="product-card__dosha" href="#doshas">Pitta</a>
-                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                </button>
-                <form class="product-card__quick" aria-label="Quick add product">
-                  <label><input type="radio" name="p5" value="subscribe"> Subscribe &amp; save 15%</label>
-                  <label><input type="radio" name="p5" value="once" checked> One-time purchase</label>
-                  <button class="btn btn--primary" type="submit">Add to bag</button>
-                </form>
-              </div>
-              <div class="product-card__info">
-                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
-                <p class="product-card__price">$XX.XX</p>
-                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
-              </div>
-            </li>
-            <li class="product-card" data-reveal>
-              <div class="product-card__media">
-                <img class="product-card__bg" src="assets/images/home/product-podium.webp" alt="" loading="lazy" width="820" height="1024">
-                <img class="product-card__jar" src="assets/images/home/product-jar.webp" alt="Product jar (placeholder)" loading="lazy" width="900" height="972">
-                <a class="product-card__dosha" href="#doshas">Kapha</a>
-                <button class="product-card__wish" type="button" aria-pressed="false" aria-label="Save product to wishlist">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-                </button>
-                <form class="product-card__quick" aria-label="Quick add product">
-                  <label><input type="radio" name="p6" value="subscribe"> Subscribe &amp; save 15%</label>
-                  <label><input type="radio" name="p6" value="once" checked> One-time purchase</label>
-                  <button class="btn btn--primary" type="submit">Add to bag</button>
-                </form>
-              </div>
-              <div class="product-card__info">
-                <h3 class="product-card__name"><a href="#">[Product name]</a></h3>
-                <p class="product-card__price">$XX.XX</p>
-                <p class="product-card__rating"><span class="stars" aria-hidden="true">★★★★★</span> <span class="visually-hidden">Rated 5 out of 5,</span> (24)</p>
-              </div>
-            </li>
-          </ul>
-          <div class="carousel-dots" data-carousel-dots></div>
-        </div>
-
-        <!-- Panel 2: categories. [CLIENT] category photography needed -->
-        <div class="tab-panel" role="tabpanel" id="panel-category" aria-labelledby="tab-category" hidden>
-          <ul class="categories">
-            <li><a class="category-card" href="#"><img src="assets/images/home/ingredient-aloe.webp" alt="" loading="lazy"><span class="glass-pill">Cleansers</span></a></li>
-            <li><a class="category-card" href="#"><img src="assets/images/home/product-podium.webp" alt="" loading="lazy"><span class="glass-pill">Scrubs</span></a></li>
-            <li><a class="category-card" href="#"><img src="assets/images/home/ingredient-turmeric.webp" alt="" loading="lazy"><span class="glass-pill">Masks</span></a></li>
           </ul>
         </div>
 
-        <!-- Panel 3: concerns. Plain-language problems, no dosha jargon needed -->
-        <div class="tab-panel" role="tabpanel" id="panel-concern" aria-labelledby="tab-concern" hidden>
-          <p class="concerns__title">What's your skin telling you?</p>
-          <ul class="concerns">
-            <li><a href="#">Dryness &amp; tightness</a></li>
-            <li><a href="#">Redness &amp; sensitivity</a></li>
-            <li><a href="#">Breakouts</a></li>
-            <li><a href="#">Excess oil</a></li>
-            <li><a href="#">Dullness</a></li>
-            <li><a href="#">Uneven tone</a></li>
-            <li><a href="#">Fine lines</a></li>
-          </ul>
-        </div>
+        <!-- Plain-language concerns: a way in for people who don't know their dosha yet -->
+        <nav class="shop__concerns" aria-label="Shop by concern" data-reveal>
+          <span>Shop by concern</span>
+          <a href="#">Dryness</a><a href="#">Redness</a><a href="#">Breakouts</a><a href="#">Oiliness</a><a href="#">Dullness</a>
+        </nav>
 
       </div>
     </section>
