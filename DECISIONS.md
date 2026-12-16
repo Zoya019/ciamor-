@@ -20,6 +20,28 @@ Where a question was still open, I used my earlier recommendation, marked **(def
 
 ---
 
+## Hero polish ✅ (Dec 2026, Zoya: "keep the layout, make it more professional")
+
+Zoya looked at 8 alternative heroes (`previews/hero-layouts.html`, `previews/hero-minimal.html`) and kept her own layout. Refinements:
+
+| Change | Principle / why |
+|---|---|
+| Shade moved to **bottom-left, behind the copy** (radial pool + light bottom lift). Old overlay darkened the *right* side, where there's no text | Contrast goes where the words are; her eyes and cheek stay bright. |
+| Text column starts on **the logo's left edge** (36 / 24 / 18px) instead of 4% | One vertical alignment line through nav and hero = calmer, more "designed". |
+| Headline breaks **"Skin that speaks / *for itself*"**, italic accent, 40→72px fluid | Same italic-accent voice as every section title; 2 short lines stay left of her lips instead of running across them. |
+| Subtext as one paragraph, max ~38 characters per line, `text-wrap: pretty` | The 3 forced line breaks read like a poem/list; a measured paragraph reads as a pitch. Same words, Zoya's copy. |
+| Small **"Ayurvedic skincare"** label above the headline | International visitors don't know the brand; the category must be clear in 1 second. |
+| **"Shop bestsellers"** quiet text link next to the quiz button | Handoff-approved secondary route for returning customers; underlined text so the quiz button stays dominant. |
+| Buttons/links 48px tall | Comfortable tap targets (WCAG 2.5.8 minimum is 24px; Apple/Google guidance ~44–48px). |
+| Gentle load-in: label → headline → text → buttons rise in 150ms apart | Premium feel without delay; off under reduced motion. |
+| **Hotspot pinned to her cheek** (`js/hotspot-anchor.js`, `data-anchor="0.618 0.443"`) | The old fixed 58%/30% drifted onto her nose/lip on iPads and tall screens. |
+| Hotspot **keyboard-accessible** (Tab focuses it, focus = hover reveal) | Hover-only content excluded keyboard users. |
+| Portrait tablets crop at 62% | Keeps her cheek and the hotspot inside the frame. |
+
+Still 🧾: the five hotspot labels ("Feature One…Five") need real copy from the client.
+
+---
+
 ## Trust strip + hero edge ✅ (Dec 2026, Zoya)
 
 | Decision | Why |

@@ -1,24 +1,29 @@
 /* ==========================================================================
-   HERO + CREAM HOTSPOT: ported from reference
-   Dec 2026 (Zoya): bottom fade removed for a sharp edge, and the hero now
-   fills exactly one screen together with the announcement bar.
+   HERO + CREAM HOTSPOT
+   Layout from Zoya's reference: full-bleed photo, copy bottom-left, cream
+   hotspot on the cheek. Refined Dec 2026 (see DECISIONS.md, "Hero polish"):
+     - shade sits where the text is (bottom-left), not on the right
+     - text column lines up with the logo; headline breaks before "for itself"
+     - small category label, one quiet secondary link, 44px+ tap targets
+     - gentle load-in; hotspot pinned to the cheek by js/hotspot-anchor.js
    ========================================================================== */
 
 .hero {
   position: relative;
   width: 100%;
   /* Announcement bar + hero = exactly one screen, so the hero's sharp bottom
-     edge lands on the fold. svh = "small viewport height": on phones it
-     ignores the browser toolbar, so nothing jumps when it hides/shows.
+     edge lands on the fold. svh ignores phone toolbars, so nothing jumps.
      The 100vh line is a fallback for older browsers. */
   height: calc(100vh - var(--announce-h));
   height: calc(100svh - var(--announce-h));
   min-height: 480px;   /* below this (landscape phones) the hero scrolls instead of squashing */
   overflow: hidden;
   background-color: var(--color-bg-primary);
+  /* one left edge for the whole hero: the same inset as the navbar's logo */
+  --hero-inset: 36px;
 }
 
-/* Full-bleed photo, sharp edge (the old bottom fade was removed) */
+/* Full-bleed photo, sharp edge */
 .hero__bg {
   position: absolute;
   inset: 0;
@@ -30,68 +35,91 @@
   transform-origin: center;
 }
 
-/* Gradient overlay: left clear, right darkened for text legibility */
+/* Shade where the words are. A soft pool rising from the bottom-left corner
+   (behind the copy) plus a light lift from the bottom edge. Her eyes and
+   cheek, top-right of the text, stay untouched. */
 .hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to right,
-    rgba(var(--color-shade-rgb), 0) 15%,
-    rgba(var(--color-shade-rgb), 0.22) 45%,
-    rgba(var(--color-shade-rgb), 0.42) 100%
-  );
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 0% 100%,
+      rgba(var(--color-shade-rgb), 0.55) 0%,
+      rgba(var(--color-shade-rgb), 0.28) 38%,
+      rgba(var(--color-shade-rgb), 0) 65%),
+    linear-gradient(to top, rgba(var(--color-shade-rgb), 0.25) 0%, rgba(var(--color-shade-rgb), 0) 35%);
 }
 
-
-/* Text block, bottom-left */
+/* ---- Copy block, bottom-left ---- */
 .hero__content {
   position: absolute;
-  bottom: 10%;
-  left: 4%;
-  width: 50%;
-  max-width: 660px;
-  text-align: left;
+  left: var(--hero-inset);
+  bottom: clamp(40px, 9vh, 96px);
+  width: min(560px, calc(100% - 2 * var(--hero-inset)));
+  color: var(--color-white);
+}
+
+/* Category label: tells a first-time, international visitor what Ciamor IS
+   before they read the poetic headline */
+.hero__eyebrow {
+  display: block;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: rgba(var(--color-white-rgb), 0.85);
 }
 
 .hero__headline {
   font-family: var(--font-display);
-  font-size: 56px;
-  font-weight: 500;
-  font-style: normal;
+  font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4.5rem);   /* 40 → 72px */
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.005em;
   color: var(--color-white);
-  line-height: 1.08;
-  letter-spacing: 0.01em;
-  margin-bottom: 6px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+  margin-bottom: var(--space-5);
+  text-shadow: 0 1px 16px rgba(var(--color-shade-rgb), 0.18);
 }
+.hero__headline em { font-style: italic; }   /* same italic accent as every section title */
 
 .hero__subtext {
+  max-width: 38ch;               /* ~38 characters per line: comfortable, keeps it off her face */
+  text-wrap: pretty;             /* avoids a lonely last word ("yours.") in browsers that support it */
+  margin-bottom: var(--space-6);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: var(--text-body);
   font-weight: 400;
-  color: var(--color-white);
-  line-height: 1.55;
-  margin-bottom: 22px;
-  letter-spacing: 0.015em;
+  line-height: var(--leading-body);
+  letter-spacing: 0.01em;
+  color: rgba(var(--color-white-rgb), 0.9);
 }
 
-/* Primary CTA: solid brown, turns to outline on hover */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+/* Primary CTA: solid brown, turns to outline on hover (Zoya's original behaviour) */
 .hero__cta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  width: fit-content;
+  min-height: 48px;                /* comfortable tap target (WCAG 2.5.8 asks for 24px, Apple/Google ~44–48px) */
+  padding: 0 26px;
   background: var(--color-accent);
   color: var(--color-white);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 400;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-cta);
   text-decoration: none;
-  padding: 11px 20px;
-  border: 1.5px solid transparent;
+  border: 1px solid var(--color-accent);
   cursor: pointer;
-  transition: background 0.25s, border-color 0.25s;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
 }
 .hero__cta:hover {
   background: transparent;
@@ -99,40 +127,68 @@
 }
 /* The ↗ rotates to → on hover */
 .hero__cta-arrow {
-  font-size: 13px;
   display: inline-block;
   font-style: normal;
-  transition: transform 0.25s ease;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 .hero__cta:hover .hero__cta-arrow { transform: rotate(45deg); }
 
+/* Quiet second route for returning customers who already know what they want */
+.hero__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-cta);
+  color: var(--color-white);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: rgba(var(--color-white-rgb), 0.5);
+  transition: text-decoration-color var(--dur-fast);
+}
+.hero__link:hover { text-decoration-color: var(--color-white); }
+
+/* ---- Load-in: copy rises in, one line after another ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__content > * {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: hero-rise 1s var(--ease-out) forwards;
+  }
+  .hero__eyebrow  { animation-delay: 0.15s !important; }
+  .hero__headline { animation-delay: 0.25s !important; }
+  .hero__subtext  { animation-delay: 0.4s !important; }
+  .hero__actions  { animation-delay: 0.55s !important; }
+}
+@keyframes hero-rise { to { opacity: 1; transform: none; } }
+
 /* ---- TABLET ---- */
 @media (max-width: 1024px) {
-  .hero__content { width: 60%; left: 4%; bottom: 18%; }
-  .hero__headline { font-size: 46px; }
+  .hero { --hero-inset: 24px; }      /* matches the navbar padding at this size */
 }
 
-/* ---- MOBILE ---- */
+/* ---- PHONES ---- */
 @media (max-width: 767px) {
+  .hero { --hero-inset: 18px; }      /* = navbar padding on phones */
   .hero__bg { object-position: 35% center; }
+  /* On a tall screen the copy covers the lower half, so shade the whole bottom */
   .hero__overlay {
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.10) 0%,
-      rgba(var(--color-shade-rgb), 0.45) 50%,
-      rgba(var(--color-shade-rgb), 0.60) 100%
-    );
+    background: linear-gradient(to top,
+      rgba(var(--color-shade-rgb), 0.7) 0%,
+      rgba(var(--color-shade-rgb), 0.35) 40%,
+      rgba(var(--color-shade-rgb), 0) 65%);
   }
-  .hero__content { left: 5%; right: 5%; width: 90%; bottom: 12%; max-width: 100%; }
-  .hero__headline { font-size: 36px; line-height: 1.12; margin-bottom: 10px; }
-  .hero__subtext { font-size: 13px; margin-bottom: 20px; line-height: 1.6; }
-  .hero__cta { margin: 0; font-size: 12px; padding: 10px 18px; }
+  .hero__content { bottom: clamp(28px, 6vh, 48px); }
+  .hero__eyebrow { margin-bottom: var(--space-3); }
+  .hero__headline { margin-bottom: var(--space-4); }
+  .hero__subtext { font-size: var(--text-ui); margin-bottom: var(--space-5); }
+  .hero__actions { gap: var(--space-2) var(--space-5); }
 }
 
-/* ---- SMALL MOBILE ---- */
-@media (max-width: 375px) {
-  .hero__headline { font-size: 30px; }
-  .hero__subtext  { font-size: 12px; }
+/* Portrait tablets: slide the crop so her cheek, and the hotspot, stay in frame */
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .hero__bg { object-position: 62% center; }
 }
 
 
@@ -143,10 +199,10 @@
 .cream-hotspot {
   position: absolute;
   z-index: 5;
-  top: 30%;
+  top: 30%;            /* fallback only: js/hotspot-anchor.js pins it to her cheek */
   left: 58%;
-  width: 140px;
-  height: 140px;
+  width: 128px;
+  height: 128px;
 }
 
 .cream-hotspot__swatch {
@@ -161,7 +217,8 @@
 }
 
 /* The "spotlight": a huge shadow darkens everything outside the swatch */
-.cream-hotspot:hover .cream-hotspot__swatch {
+.cream-hotspot:hover .cream-hotspot__swatch,
+.cream-hotspot:focus-within .cream-hotspot__swatch {
   box-shadow: 0 0 0 2000px rgba(var(--color-shade-rgb), 0.55);
   transform: scale(1.05);
 }
@@ -193,15 +250,20 @@
 }
 
 /* Reveal on hover, staggered so they don't all pop together */
-.cream-hotspot:hover .cream-hotspot__feature { opacity: 1; }
-.cream-hotspot:hover .cream-hotspot__feature .cream-hotspot__line { width: 40px; }
+.cream-hotspot:hover .cream-hotspot__feature,
+.cream-hotspot:focus-within .cream-hotspot__feature { opacity: 1; }
+.cream-hotspot:hover .cream-hotspot__feature .cream-hotspot__line,
+.cream-hotspot:focus-within .cream-hotspot__feature .cream-hotspot__line { width: 40px; }
+/* Keyboard users reach the swatch with Tab; the ring shows where focus is */
+.cream-hotspot__trigger { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.cream-hotspot__trigger:focus-visible { outline: 1px solid var(--color-white); outline-offset: 6px; }
 
 .cream-hotspot__feature--1 { top: -60px; left: 50%; transform: translateX(-50%); transition-delay: 0.1s; }
 .cream-hotspot__feature--1 .cream-hotspot__line  { order: 2; }
 .cream-hotspot__feature--1 .cream-hotspot__label { order: 1; }
-.cream-hotspot__feature--2 { top: 10%; left: 140px; transition-delay: 0.2s; }
-.cream-hotspot__feature--3 { top: 45%; left: 140px; transition-delay: 0.3s; }
-.cream-hotspot__feature--4 { top: 80%; left: 140px; transition-delay: 0.4s; }
+.cream-hotspot__feature--2 { top: 10%; left: 128px; transition-delay: 0.2s; }
+.cream-hotspot__feature--3 { top: 45%; left: 128px; transition-delay: 0.3s; }
+.cream-hotspot__feature--4 { top: 80%; left: 128px; transition-delay: 0.4s; }
 .cream-hotspot__feature--5 {
   bottom: -60px; left: 50%; transform: translateX(-50%);
   flex-direction: column; transition-delay: 0.5s;
@@ -238,7 +300,9 @@
 
 /* Stop the pulse once they've engaged */
 .cream-hotspot:hover::before,
-.cream-hotspot:hover::after {
+.cream-hotspot:hover::after,
+.cream-hotspot:focus-within::before,
+.cream-hotspot:focus-within::after {
   animation-play-state: paused;
   opacity: 0;
 }
